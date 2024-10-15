@@ -5,7 +5,7 @@ import { Box, Typography } from '@mui/material';
 function AppBreadcrumbItem({
   children,
   href,
-}: Readonly<{ children: ReactNode; href?: string}>) {
+}: Readonly<{ children: ReactNode; href?: string }>) {
   if (href) {
     return (
       <Link href={href}>

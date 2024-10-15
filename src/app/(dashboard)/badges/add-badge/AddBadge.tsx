@@ -248,7 +248,9 @@ function AddBadge() {
           <Button variant="outlined" color="error">
             刪除
           </Button>
-          <Button variant="contained" sx={{ backgroundColor: '#bf9932' }}>儲存</Button>
+          <Button variant="contained" sx={{ backgroundColor: '#bf9932' }}>
+            儲存
+          </Button>
         </Grid2>
       </Grid2>
     </Container>

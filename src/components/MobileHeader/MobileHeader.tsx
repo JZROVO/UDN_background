@@ -32,10 +32,10 @@ function MobileHeader() {
         </Toolbar>
       </AppBar>
       <Drawer open={menuOpen} onClose={menuHandle}>
-        <Box
-          sx={{ minWidth: 250 }}
-        >
-          <Sidebar routeForm={routeForm} onMobileClose={menuHandle}>徽章後台管理</Sidebar>
+        <Box sx={{ minWidth: 250 }}>
+          <Sidebar routeForm={routeForm} onMobileClose={menuHandle}>
+            徽章後台管理
+          </Sidebar>
         </Box>
       </Drawer>
     </>

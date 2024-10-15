@@ -28,7 +28,9 @@ export default function AppBreadcrumb() {
         ) : (
           <AppBreadcrumbItem>{mainRoute?.label}</AppBreadcrumbItem>
         )}
-        {childRoute && <AppBreadcrumbItem>{childRoute?.label}</AppBreadcrumbItem>}
+        {childRoute && (
+          <AppBreadcrumbItem>{childRoute?.label}</AppBreadcrumbItem>
+        )}
       </Breadcrumbs>
     </Container>
   );

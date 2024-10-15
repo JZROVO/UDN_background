@@ -1,7 +1,8 @@
 'use client';
 import { createTheme } from '@mui/material/styles';
 import { Noto_Sans_TC } from 'next/font/google';
-import { red } from '@mui/material/colors';``
+import { red } from '@mui/material/colors';
+``;
 
 const notoSansTc = Noto_Sans_TC({
   subsets: ['latin'],
@@ -16,8 +17,8 @@ const muiTheme = createTheme({
       main: '#1F242A',
     },
     secondary: {
-      main: '#c79b63'
-    }
+      main: '#c79b63',
+    },
   },
   breakpoints: {
     values: {
