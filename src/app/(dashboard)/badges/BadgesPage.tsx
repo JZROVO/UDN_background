@@ -1,12 +1,7 @@
 import Link from 'next/link';
-import {
-  Card,
-  Container,
-  Grid2,
-} from '@mui/material';
+import { Card, Container, Grid2 } from '@mui/material';
 
 import AddIcon from '@mui/icons-material/Add';
-
 
 function BadgesPage() {
   return (

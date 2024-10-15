@@ -4,20 +4,21 @@ import {
   Container,
   Grid2,
   InputLabel,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+  Paper,
   TextField,
   Select,
   MenuItem,
 } from '@mui/material';
 
-import Table from '@mui/material/Table';
-import TableBody from '@mui/material/TableBody';
-import TableCell from '@mui/material/TableCell';
-import TableContainer from '@mui/material/TableContainer';
-import TableHead from '@mui/material/TableHead';
-import TableRow from '@mui/material/TableRow';
-import Paper from '@mui/material/Paper';
-
 import NavLink from '@/components/NavLink';
+
+import AddIcon from '@mui/icons-material/Add';
 
 function createData(
   name: string,
@@ -43,7 +44,9 @@ function EditorBadge() {
       <Box sx={{ mb: '1.5rem' }}>
         <Grid2 container spacing={4} sx={{ mb: '1rem' }}>
           <Grid2 size={4}>
-            <InputLabel htmlFor="search-badge">搜尋</InputLabel>
+            <InputLabel htmlFor="search-badge" sx={{ flexGrow: '1' }}>
+              搜尋
+            </InputLabel>
             <Grid2 container>
               <Grid2 size={8}>
                 <TextField
@@ -85,12 +88,18 @@ function EditorBadge() {
               </Grid2>
             </Box>
           </Grid2>
-          <Grid2 size={2}>
-            <NavLink href="/badges/add-badge">
-              <Button type="button" variant="contained">
-                新增
-              </Button>
-            </NavLink>
+          <Grid2
+            size={2}
+            sx={{ display: 'flex', justifyContent: 'end', alignItems: 'end' }}
+          >
+            <Box sx={{ alignSelf: 'end' }}>
+              <NavLink href="/badges/add-badge">
+                <Button type="button" variant="contained">
+                  <AddIcon />
+                  新增徽章
+                </Button>
+              </NavLink>
+            </Box>
           </Grid2>
         </Grid2>
       </Box>
@@ -99,11 +108,12 @@ function EditorBadge() {
         <Table sx={{ minWidth: 500 }} aria-label="simple table">
           <TableHead>
             <TableRow>
-              <TableCell>Dessert (100g serving)</TableCell>
-              <TableCell align="right">Calories</TableCell>
-              <TableCell align="right">Fat&nbsp;(g)</TableCell>
-              <TableCell align="right">Carbs&nbsp;(g)</TableCell>
-              <TableCell align="right">Protein&nbsp;(g)</TableCell>
+              <TableCell>名稱</TableCell>
+              <TableCell align="right">分類</TableCell>
+              <TableCell align="right">獲得條件</TableCell>
+              <TableCell align="right">限定身分</TableCell>
+              <TableCell align="right">有效期限</TableCell>
+              <TableCell></TableCell>
             </TableRow>
           </TableHead>
           <TableBody>
@@ -119,6 +129,7 @@ function EditorBadge() {
                 <TableCell align="right">{row.fat}</TableCell>
                 <TableCell align="right">{row.carbs}</TableCell>
                 <TableCell align="right">{row.protein}</TableCell>
+                <TableCell align="right"></TableCell>
               </TableRow>
             ))}
           </TableBody>

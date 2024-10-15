@@ -4,5 +4,6 @@
   "jsxSingleQuote": false,
   "arrowParens": "always",
   "tabWidth": 2,
-  "trailingComma": "es5"
+  "trailingComma": "es5",
+  "endOfLine": "lf"
 }

@@ -2,7 +2,7 @@ import { ReactNode } from 'react';
 import type { Metadata } from 'next';
 
 import { AppRouterCacheProvider } from '@mui/material-nextjs/v14-appRouter';
-import { Box, ThemeProvider, CssBaseline } from '@mui/material';
+import { ThemeProvider, CssBaseline } from '@mui/material';
 
 import muiTheme from '@/app/muiTheme';
 
