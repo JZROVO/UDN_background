@@ -16,5 +16,5 @@ networks:
   badges_backstage_default_test:
     ipam:
       config:
-        - subnet: 172.0.0.0/16
+        - subnet: 172.33.0.0/16
 #          gateway: 172.0.0.1
