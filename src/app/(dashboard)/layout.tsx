@@ -19,7 +19,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
           component="aside"
           sx={{ flexShrink: '0', display: { xs: 'none', md: 'block' } }}
         >
-          <Sidebar routeForm={routeForm}>徽章後台管理</Sidebar>
+          <Sidebar routeForm={routeForm}>徽章後台管理(beat v1.0)</Sidebar>
         </Box>
         <MobileHeader />
         <Box sx={{ flexGrow: '1' }}>
