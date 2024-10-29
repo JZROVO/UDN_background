@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import {
   Box,
   Button,
@@ -35,6 +36,7 @@ function AddBadge() {
                   <InputLabel htmlFor="badge-name">徽章名稱</InputLabel>
                   <OutlinedInput
                     id="badge-name"
+                    size="small"
                     placeholder="請輸入徽章名稱"
                     fullWidth
                   ></OutlinedInput>
@@ -46,6 +48,7 @@ function AddBadge() {
                     labelId="badge-category"
                     id="badge-category"
                     value={'新手成就'}
+                    size="small"
                   >
                     <MenuItem disabled value={''}>
                       請選擇一個徽章類別
@@ -62,6 +65,7 @@ function AddBadge() {
                     labelId="badge-condition"
                     id="badge-category"
                     value={'登入'}
+                    size="small"
                   >
                     <MenuItem disabled value={''}>
                       請選擇條件
@@ -78,6 +82,7 @@ function AddBadge() {
                     labelId="badge-quantity"
                     id="badge-quantity"
                     value={10}
+                    size="small"
                   >
                     <MenuItem disabled value={''}>
                       請選擇條件
@@ -94,6 +99,7 @@ function AddBadge() {
                     labelId="badge-identity"
                     id="badge-category"
                     value="all"
+                    size="small"
                   >
                     <MenuItem disabled value={''}>
                       請選擇條件
@@ -110,6 +116,7 @@ function AddBadge() {
                     id="badge-name"
                     placeholder="請輸入徽章名稱"
                     fullWidth
+                    size="small"
                   ></OutlinedInput>
                 </Grid2>
                 <Grid2 size={{ xs: 12, lg: 6 }} sx={{ alignSelf: 'end' }}>
@@ -118,6 +125,7 @@ function AddBadge() {
                     id="badge-name"
                     placeholder="請輸入徽章名稱"
                     fullWidth
+                    size="small"
                   ></OutlinedInput>
                 </Grid2>
               </Grid2>
@@ -146,7 +154,10 @@ function AddBadge() {
                   <OutlinedInput
                     id="badge-condition-explain"
                     placeholder="請輸入獲得條件"
+                    size="small"
                     fullWidth
+                    rows={2}
+                    multiline
                   ></OutlinedInput>
                 </Grid2>
                 <Grid2 size={12}>
@@ -156,7 +167,10 @@ function AddBadge() {
                   <OutlinedInput
                     id="badge-done-explain"
                     placeholder="請輸入達成任務說明"
+                    size="small"
                     fullWidth
+                    rows={2}
+                    multiline
                   ></OutlinedInput>
                 </Grid2>
                 <Grid2 size={12}>
@@ -167,8 +181,10 @@ function AddBadge() {
                     type="textarea"
                     id="badge-activity-explain"
                     placeholder="請輸入活動說明"
+                    size="small"
                     fullWidth
-                    maxRows={4}
+                    rows={2}
+                    multiline
                   ></OutlinedInput>
                 </Grid2>
               </Grid2>
@@ -245,12 +261,12 @@ function AddBadge() {
           </Card>
         </Grid2>
         <Grid2 size={12} container spacing={2} sx={{ justifyContent: 'end' }}>
-          <Button variant="outlined" color="error">
-            刪除
-          </Button>
-          <Button variant="contained" sx={{ backgroundColor: '#bf9932' }}>
-            儲存
-          </Button>
+          <Link href="/badges">
+            <Button variant="outlined" color="error">
+              取消
+            </Button>
+          </Link>
+          <Button variant="contained">儲存</Button>
         </Grid2>
       </Grid2>
     </Container>

@@ -1,5 +1,5 @@
 'use client';
-import { useState, Fragment, ReactNode } from 'react';
+import { useState, Fragment, PropsWithChildren } from 'react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import {
@@ -17,15 +17,14 @@ import MenuOpenIcon from '@mui/icons-material/MenuOpen';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import ExpandLess from '@mui/icons-material/ExpandLess';
 
-import { IRouteForm } from '@/types/interface';
+import { IRoutes } from '@/types/interface';
 
 export default function Sidebar({
-  children,
-  routeForm,
+  routes,
   onMobileClose,
-}: Readonly<{
-  children: ReactNode;
-  routeForm: IRouteForm[];
+  children,
+}: PropsWithChildren<{
+  routes: IRoutes[];
   onMobileClose?: () => void;
 }>) {
   const [collapseState, setCollapseState] = useState<Record<string, boolean>>(
@@ -34,7 +33,7 @@ export default function Sidebar({
 
   const pathname = usePathname();
 
-  const collapseHandle = (route: IRouteForm) => {
+  const collapseHandle = (route: IRoutes) => {
     const { id, children } = route;
     setCollapseState((pre) => ({ [id]: !pre[id] }));
 
@@ -51,6 +50,7 @@ export default function Sidebar({
           position: 'sticky',
           top: '0',
           left: '0',
+          zIndex: 2,
           boxShadow: '0px 0px 5px #000',
           backgroundColor: '#1f242a',
           color: '#fff',
@@ -84,14 +84,22 @@ export default function Sidebar({
           </IconButton>
         </Box>
         <List sx={{ p: '0' }}>
-          {routeForm.map((route) => (
+          {routes.map((route) => (
             <Fragment key={route.id}>
               <ListItem
                 disablePadding
                 sx={{
                   color: pathname.startsWith(route.path)
-                    ? '#c79b63'
+                    ? 'secondary.main'
                     : undefined,
+                  display: !route.sideBarShow ? 'none' : 'block',
+                  pointerEvents: pathname.startsWith(route.path)
+                    ? 'none'
+                    : 'auto',
+                  '&:hover': {
+                    color: 'secondary.main',
+                    textShadow: '#c79b63 1px 0 10px',
+                  },
                 }}
               >
                 <Link
@@ -100,7 +108,11 @@ export default function Sidebar({
                     collapseHandle(route);
                   }}
                 >
-                  <ListItemButton sx={{ px: '2rem' }}>
+                  <ListItemButton
+                    sx={{
+                      px: '2rem',
+                    }}
+                  >
                     <ListItemIcon
                       sx={{
                         minWidth: 0,
@@ -111,7 +123,9 @@ export default function Sidebar({
                       <route.icon />
                     </ListItemIcon>
                     <ListItemText primary={route.label} />
-                    {route.children &&
+                    {route.children?.some(
+                      (child) => child.sideBarShow === true
+                    ) &&
                       (collapseState[route.id] ? (
                         <ExpandLess />
                       ) : (
@@ -122,29 +136,35 @@ export default function Sidebar({
               </ListItem>
               <Box sx={{ boxShadow: 'inset 0px 0px 10px #0e1011a3' }}>
                 {route.children &&
-                  route.children.map((childRoute) => (
-                    <Collapse
-                      key={childRoute.id}
-                      in={collapseState[route.id]}
-                      timeout="auto"
-                      unmountOnExit
-                    >
-                      <List component="div" disablePadding>
-                        <Link href={childRoute.path} onClick={onMobileClose}>
-                          <ListItemButton
-                            sx={{
-                              pl: 9,
-                              color: pathname.startsWith(childRoute.path)
-                                ? '#c79b63'
-                                : undefined,
-                            }}
-                          >
-                            <ListItemText primary={childRoute.label} />
-                          </ListItemButton>
-                        </Link>
-                      </List>
-                    </Collapse>
-                  ))}
+                  route.children.map(
+                    (childRoute) =>
+                      childRoute.sideBarShow && (
+                        <Collapse
+                          key={childRoute.id}
+                          in={collapseState[route.id]}
+                          timeout="auto"
+                          unmountOnExit
+                        >
+                          <List component="div" disablePadding>
+                            <Link
+                              href={childRoute.path}
+                              onClick={onMobileClose}
+                            >
+                              <ListItemButton
+                                sx={{
+                                  pl: 9,
+                                  color: pathname.startsWith(childRoute.path)
+                                    ? '#c79b63'
+                                    : undefined,
+                                }}
+                              >
+                                <ListItemText primary={childRoute.label} />
+                              </ListItemButton>
+                            </Link>
+                          </List>
+                        </Collapse>
+                      )
+                  )}
               </Box>
             </Fragment>
           ))}

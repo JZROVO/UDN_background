@@ -1,13 +1,16 @@
 'use client';
+import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Container, Breadcrumbs } from '@mui/material';
+import { Container, Breadcrumbs, IconButton } from '@mui/material';
+import LogoutIcon from '@mui/icons-material/Logout';
+
 import AppBreadcrumbItem from '../AppBreadcrumbItem';
 
-import routeForm from '@/data/routeForm';
+import routes from '@/data/routes';
 
 export default function AppBreadcrumb() {
   const pathname = usePathname();
-  const mainRoute = routeForm.find((route) => pathname.includes(route.path));
+  const mainRoute = routes.find((route) => pathname.includes(route.path));
   const childRoute = mainRoute?.children?.find((route) =>
     pathname.includes(route.path)
   );
@@ -15,11 +18,21 @@ export default function AppBreadcrumb() {
   return (
     <Container
       maxWidth={false}
-      sx={{ py: '1.5rem', boxShadow: { md: '0 0 3px #000' } }}
+      sx={{
+        py: '1rem',
+        boxShadow: { md: '0 0 3px #000' },
+        backgroundColor: '#d8d8d8',
+        position: 'sticky',
+        top: 0,
+        zIndex: 1,
+        display: 'flex',
+        justifyContent: 'space-between',
+        alignItem: 'center',
+      }}
     >
       <Breadcrumbs
         aria-label="breadcrumb"
-        sx={{ fontSize: '1.125rem', fontWeight: '500' }}
+        sx={{ display: 'flex', fontSize: '1.125rem', fontWeight: '500' }}
       >
         {childRoute ? (
           <AppBreadcrumbItem href={mainRoute?.path}>
@@ -32,6 +45,11 @@ export default function AppBreadcrumb() {
           <AppBreadcrumbItem>{childRoute?.label}</AppBreadcrumbItem>
         )}
       </Breadcrumbs>
+      <Link href="/" style={{ width: 'unset' }}>
+        <IconButton sx={{ mr: '1rem', '&:hover': { color: 'primary.main' } }}>
+          <LogoutIcon />
+        </IconButton>
+      </Link>
     </Container>
   );
 }
