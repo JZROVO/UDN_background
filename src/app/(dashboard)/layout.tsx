@@ -19,7 +19,9 @@ export default function DashboardLayout({ children }: PropsWithChildren) {
           component="aside"
           sx={{ flexShrink: '0', display: { xs: 'none', md: 'block' } }}
         >
-          <Sidebar routes={routes}>徽章後台管理(beat v1.0)</Sidebar>
+          <Sidebar routes={routes}>
+            徽章後台管理 <br /> (beat v1.0)
+          </Sidebar>
         </Box>
         <MobileHeader />
         <Box sx={{ flexGrow: '1' }}>

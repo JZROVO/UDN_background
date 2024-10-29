@@ -34,7 +34,9 @@ function MobileHeader() {
       </AppBar>
       <Drawer open={menuOpen} onClose={menuHandle}>
         <Box sx={{ minWidth: 250 }}>
-          <Sidebar routes={routes} onMobileClose={menuHandle} />
+          <Sidebar routes={routes} onMobileClose={menuHandle}>
+            徽章後台管理 <br /> (beat v1.0)
+          </Sidebar>
         </Box>
       </Drawer>
     </>

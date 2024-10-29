@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Container, Breadcrumbs, IconButton } from '@mui/material';
+import { Box, Container, Breadcrumbs, IconButton } from '@mui/material';
 import LogoutIcon from '@mui/icons-material/Logout';
 
 import AppBreadcrumbItem from '../AppBreadcrumbItem';
@@ -45,11 +45,13 @@ export default function AppBreadcrumb() {
           <AppBreadcrumbItem>{childRoute?.label}</AppBreadcrumbItem>
         )}
       </Breadcrumbs>
-      <Link href="/" style={{ width: 'unset' }}>
-        <IconButton sx={{ mr: '1rem', '&:hover': { color: 'primary.main' } }}>
-          <LogoutIcon />
-        </IconButton>
-      </Link>
+      <Box sx={{ mr: { md: '1rem' }, '&:hover': { color: 'primary.main' } }}>
+        <Link href="/" style={{ width: 'unset' }}>
+          <IconButton>
+            <LogoutIcon />
+          </IconButton>
+        </Link>
+      </Box>
     </Container>
   );
 }
