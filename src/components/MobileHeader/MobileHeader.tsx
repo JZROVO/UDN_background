@@ -5,7 +5,8 @@ import Drawer from '@mui/material/Drawer';
 import MenuIcon from '@mui/icons-material/Menu';
 
 import Sidebar from '../Sidebar';
-import routeForm from '@/data/routeForm';
+
+import routes from '@/data/routes';
 
 function MobileHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -33,9 +34,7 @@ function MobileHeader() {
       </AppBar>
       <Drawer open={menuOpen} onClose={menuHandle}>
         <Box sx={{ minWidth: 250 }}>
-          <Sidebar routeForm={routeForm} onMobileClose={menuHandle}>
-            徽章後台管理
-          </Sidebar>
+          <Sidebar routes={routes} onMobileClose={menuHandle} />
         </Box>
       </Drawer>
     </>

@@ -1,4 +1,4 @@
-import { ReactNode } from 'react';
+import { PropsWithChildren } from 'react';
 import type { Metadata } from 'next';
 
 import { AppRouterCacheProvider } from '@mui/material-nextjs/v14-appRouter';
@@ -11,11 +11,7 @@ export const metadata: Metadata = {
   description: '聯合報數位版徽章管理系統',
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: ReactNode;
-}>) {
+export default function RootLayout({ children }: PropsWithChildren<{}>) {
   return (
     <html lang="zh-TW">
       <body>

@@ -31,9 +31,9 @@ const muiTheme = createTheme({
     MuiCssBaseline: {
       styleOverrides: `
         a {
-        width: 100%;
-        text-decoration: none;
-        color: inherit;
+          width: 100%;
+          text-decoration: none;
+          color: inherit;
         },
         body {
           background-color: #d8d8d8;

@@ -3,7 +3,7 @@
 // Related third party imports.
 // import { signInWithPopup } from 'firebase/auth';
 import Image from 'next/image';
-import { Button, Typography } from '@mui/material';
+import { Box, Button, Typography } from '@mui/material';
 import GoogleIcon from '@mui/icons-material/Google';
 
 // Local application/library specific imports.
@@ -21,7 +21,15 @@ function LoginPage() {
   return (
     <main className={styles.main}>
       <section className={styles.loginSection}>
-        <Image src={logo} alt="數據中心logo" width={300} priority />
+        <Box sx={{ position: 'relative', width: '100%', height: '100%' }}>
+          <Image
+            src={logo}
+            alt="數據中心logo"
+            priority
+            width={300}
+            height={0}
+          />
+        </Box>
         <Typography
           variant="h1"
           fontWeight="bold"

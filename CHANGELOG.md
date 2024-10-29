@@ -1,3 +1,12 @@
+## 0.2.3 ( 2024-10-xx )
+
+### style
+
+- 新增用戶管理頁面
+- 新增用戶資訊頁面、Dialog
+- 調整 SideBar 顯示
+- 調整 TableActionsButton 樣式
+
 ## 0.2.2 ( 2024-10-15 )
 
 ### style
