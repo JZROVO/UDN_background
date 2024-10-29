@@ -253,13 +253,23 @@ export default function UserIdModal() {
                     >
                       加入黑名單
                     </Typography>
-                    <Stack direction="row" justifyContent="space-between" alignItems="center" spacing={1}>
+                    <Stack
+                      direction="row"
+                      justifyContent="space-between"
+                      alignItems="center"
+                      spacing={1}
+                    >
                       <Typography sx={{ fontSize: '1rem' }}>
                         不再寄送Email
                       </Typography>
                       <Switch defaultChecked color="success" />
                     </Stack>
-                    <Stack direction="row" justifyContent="space-between" alignItems="center" spacing={1}>
+                    <Stack
+                      direction="row"
+                      justifyContent="space-between"
+                      alignItems="center"
+                      spacing={1}
+                    >
                       <Typography sx={{ fontSize: '1rem' }}>
                         不再寄送SMS
                       </Typography>

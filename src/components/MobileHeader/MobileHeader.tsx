@@ -28,7 +28,7 @@ function MobileHeader() {
             <MenuIcon />
           </IconButton>
           <Typography variant="h6" color="inherit" component="h1">
-            徽章後台管理
+            徽章後台管理(beat v1.0)
           </Typography>
         </Toolbar>
       </AppBar>

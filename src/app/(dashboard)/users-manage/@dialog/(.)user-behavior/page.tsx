@@ -1,3 +1,3 @@
-import BehaviorDialog from "./BehaviorDialog";
+import BehaviorDialog from './BehaviorDialog';
 
 export default BehaviorDialog;

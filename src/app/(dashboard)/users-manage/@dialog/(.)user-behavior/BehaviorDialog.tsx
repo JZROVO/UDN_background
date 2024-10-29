@@ -39,7 +39,9 @@ function BehaviorDialog() {
         scroll="body"
       >
         <Box sx={{}}>
-          <DialogTitle sx={{ display: 'flex', justifyContent: 'space-between'}}>
+          <DialogTitle
+            sx={{ display: 'flex', justifyContent: 'space-between' }}
+          >
             用戶行為
             <IconButton onClick={router.back}>
               <CloseIcon />
@@ -185,7 +187,6 @@ function BehaviorDialog() {
                   </CardContent>
                 </Card>
               </Grid2>
-              
             </Grid2>
           </DialogContent>
           <DialogActions>

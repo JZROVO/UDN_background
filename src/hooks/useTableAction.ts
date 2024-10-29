@@ -7,7 +7,10 @@ export const useTableAction = (itemLength: number) => {
   const [openMenu, setOpenMenu] = useState<boolean[]>(
     Array(itemLength).fill(false)
   );
-  const actionOpenHandler = (event: MouseEvent<HTMLButtonElement>, index: number) => {
+  const actionOpenHandler = (
+    event: MouseEvent<HTMLButtonElement>,
+    index: number
+  ) => {
     const newAnchorEl = [...anchorEl];
     newAnchorEl[index] = event.currentTarget;
     setAnchorEl(newAnchorEl);
@@ -25,5 +28,5 @@ export const useTableAction = (itemLength: number) => {
     setOpenMenu(newOpenMenu);
   };
 
-  return { anchorEl, openMenu, actionOpenHandler, actionCloseHandler }
-}
+  return { anchorEl, openMenu, actionOpenHandler, actionCloseHandler };
+};

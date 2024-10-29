@@ -25,7 +25,7 @@ const routes: IRoutes[] = [
         id: 'user-info',
         label: '用戶資訊',
         path: '/users-manage/user-info',
-        sideBarShow: false
+        sideBarShow: false,
       },
     ],
   },
@@ -34,7 +34,7 @@ const routes: IRoutes[] = [
     label: '用戶行為分析',
     path: '/user-behavior',
     icon: SportsGymnasticsIcon,
-    sideBarShow: true
+    sideBarShow: true,
   },
   {
     id: 'notification-alert',

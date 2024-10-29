@@ -1,5 +1,5 @@
 'use client';
-import { useState, Fragment } from 'react';
+import { useState, Fragment, PropsWithChildren } from 'react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import {
@@ -22,7 +22,8 @@ import { IRoutes } from '@/types/interface';
 export default function Sidebar({
   routes,
   onMobileClose,
-}: Readonly<{
+  children,
+}: PropsWithChildren<{
   routes: IRoutes[];
   onMobileClose?: () => void;
 }>) {
@@ -72,7 +73,7 @@ export default function Sidebar({
             variant="h2"
             sx={{ fontSize: '1.5rem', fontWeight: '400' }}
           >
-            徽章後台管理
+            {children}
           </Typography>
           <IconButton
             aria-label="menu"

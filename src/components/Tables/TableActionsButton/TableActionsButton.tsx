@@ -12,7 +12,13 @@ function TableActionsButton({
   onHandleDialog: () => void;
 }>) {
   return (
-    <MenuItem onClick={() => {onHandleClose(); onHandleDialog()}} sx={{ p: 0 }}>
+    <MenuItem
+      onClick={() => {
+        onHandleClose();
+        onHandleDialog();
+      }}
+      sx={{ p: 0 }}
+    >
       <Button
         type="button"
         variant="text"

@@ -1,4 +1,4 @@
-'use client'
+'use client';
 import {
   Box,
   Button,
@@ -49,41 +49,11 @@ function createData(
 }
 
 const rows = [
-  createData(
-    'Dog',
-    'Dog@mail',
-    '0988888888',
-    '訂戶',
-    '2024.08.12'
-  ),
-  createData(
-    'Cat',
-    'Cat@mail',
-    '0988888888',
-    '訂戶',
-    '2024.08.12'
-  ),
-  createData(
-    'Fish',
-    'Fish@mail',
-    '0988888888',
-    '訂戶',
-    '2024.08.12'
-  ),
-  createData(
-    'Sheep',
-    'Sheep@mail',
-    '0988888888',
-    '訂戶',
-    '2024.08.12'
-  ),
-  createData(
-    'Kitten',
-    'Kitten@mail',
-    '0988888888',
-    '訂戶',
-    '2024.08.12'
-  ),
+  createData('Dog', 'Dog@mail', '0988888888', '訂戶', '2024.08.12'),
+  createData('Cat', 'Cat@mail', '0988888888', '訂戶', '2024.08.12'),
+  createData('Fish', 'Fish@mail', '0988888888', '訂戶', '2024.08.12'),
+  createData('Sheep', 'Sheep@mail', '0988888888', '訂戶', '2024.08.12'),
+  createData('Kitten', 'Kitten@mail', '0988888888', '訂戶', '2024.08.12'),
 ];
 // ------------------FAKE------------------
 
@@ -160,6 +130,7 @@ function UsersManagePage() {
                   >
                     {actionsItem.map((item) => (
                       <TableActionsLink
+                        key={item.state}
                         {...item}
                         index={index}
                         onHandleClose={() => actionCloseHandler(index)}

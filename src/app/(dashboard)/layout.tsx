@@ -11,7 +11,7 @@ import routes from '@/data/routes';
 export const metadata: Metadata = {
   title: '徽章管理系統－後台｜聯合報',
 };
-export default function DashboardLayout({ children }: PropsWithChildren<{}>) {
+export default function DashboardLayout({ children }: PropsWithChildren) {
   return (
     <Box component="main">
       <Stack component="section" direction={{ xs: 'column', md: 'row' }}>
@@ -19,7 +19,7 @@ export default function DashboardLayout({ children }: PropsWithChildren<{}>) {
           component="aside"
           sx={{ flexShrink: '0', display: { xs: 'none', md: 'block' } }}
         >
-          <Sidebar routes={routes} />
+          <Sidebar routes={routes}>徽章後台管理(beat v1.0)</Sidebar>
         </Box>
         <MobileHeader />
         <Box sx={{ flexGrow: '1' }}>

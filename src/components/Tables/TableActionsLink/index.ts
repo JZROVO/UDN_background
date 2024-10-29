@@ -1,3 +1,3 @@
-import TableActionsLink from "./TableActionsLink";
+import TableActionsLink from './TableActionsLink';
 
-export default TableActionsLink
+export default TableActionsLink;

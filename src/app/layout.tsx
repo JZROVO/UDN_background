@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   description: '聯合報數位版徽章管理系統',
 };
 
-export default function RootLayout({ children }: PropsWithChildren<{}>) {
+export default function RootLayout({ children }: PropsWithChildren) {
   return (
     <html lang="zh-TW">
       <body>

@@ -18,5 +18,5 @@ export interface ITableActionsLink extends ITableActionsItem {
 export interface ITableActionsButton extends ITableActionsItem {
   startIcon: ReactNode;
   mainHref?: string;
-  startIcon: SvgIconComponent
+  startIcon: SvgIconComponent;
 }

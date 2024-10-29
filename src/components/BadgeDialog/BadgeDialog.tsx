@@ -295,24 +295,25 @@ export default function BadgeDialog({
                         <Stack direction="row" flexWrap={'wrap'} gap={1}>
                           {Array.from(Array(4)).map((_, index) => (
                             <InputLabel
+                              key={index}
                               htmlFor="badge-done-image"
-                            className=""
-                            sx={{
-                              border: '1px solid',
-                              color: 'black',
-                              borderRadius: '5px',
-                              width: '100px',
-                              height: '100px',
-                              display: 'flex',
-                              justifyContent: 'center',
-                              alignItems: 'center',
-                              flexDirection: 'column',
-                              '&:hover': {
-                                cursor: 'pointer',
-                              },
-                            }}
-                          >
-                            <CloudUploadIcon />
+                              className=""
+                              sx={{
+                                border: '1px solid',
+                                color: 'black',
+                                borderRadius: '5px',
+                                width: '100px',
+                                height: '100px',
+                                display: 'flex',
+                                justifyContent: 'center',
+                                alignItems: 'center',
+                                flexDirection: 'column',
+                                '&:hover': {
+                                  cursor: 'pointer',
+                                },
+                              }}
+                            >
+                              <CloudUploadIcon />
                               上傳圖片
                             </InputLabel>
                           ))}
@@ -336,24 +337,25 @@ export default function BadgeDialog({
                         <Stack direction="row" flexWrap={'wrap'} gap={1}>
                           {Array.from(Array(4)).map((_, index) => (
                             <InputLabel
+                              key={index}
                               htmlFor="badge-done-image"
-                            className=""
-                            sx={{
-                              border: '1px solid',
-                              color: 'black',
-                              borderRadius: '5px',
-                              width: '100px',
-                              height: '100px',
-                              display: 'flex',
-                              justifyContent: 'center',
-                              alignItems: 'center',
-                              flexDirection: 'column',
-                              '&:hover': {
-                                cursor: 'pointer',
-                              },
-                            }}
-                          >
-                            <CloudUploadIcon />
+                              className=""
+                              sx={{
+                                border: '1px solid',
+                                color: 'black',
+                                borderRadius: '5px',
+                                width: '100px',
+                                height: '100px',
+                                display: 'flex',
+                                justifyContent: 'center',
+                                alignItems: 'center',
+                                flexDirection: 'column',
+                                '&:hover': {
+                                  cursor: 'pointer',
+                                },
+                              }}
+                            >
+                              <CloudUploadIcon />
                               上傳圖片
                             </InputLabel>
                           ))}
