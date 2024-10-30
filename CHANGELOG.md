@@ -1,3 +1,14 @@
+## 0.2.4 ( 2024-10-29 )
+
+### feat
+
+- 新增用戶 Google SignIn
+- 新增用戶 Google SignOut
+
+### chore
+
+- 新增 Firebase 套件
+
 ## 0.2.3 ( 2024-10-25 )
 
 ### style
