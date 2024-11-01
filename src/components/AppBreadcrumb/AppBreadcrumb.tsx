@@ -20,7 +20,7 @@ export default function AppBreadcrumb() {
   const userSignOut = async () => {
     try {
       await auth.signOut();
-      localStorage.removeItem('BadgeToken');
+      document.cookie = `BadgeToken=`;
       router.push('/');
     } catch (error) {
       console.error(error);

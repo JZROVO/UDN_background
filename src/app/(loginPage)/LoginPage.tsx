@@ -2,13 +2,10 @@
 
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
-import {
-  signInWithPopup,
-  // onAuthStateChanged,
-  GoogleAuthProvider,
-} from 'firebase/auth';
+import { signInWithPopup, GoogleAuthProvider } from 'firebase/auth';
 import { Box, Button, Typography } from '@mui/material';
 import GoogleIcon from '@mui/icons-material/Google';
+import { jwtDecode } from 'jwt-decode';
 import { auth, googleAuthProvider } from '@/data/firebase';
 
 import logo from '/public/logo-w.png';
@@ -16,16 +13,20 @@ import styles from './LoginPage.module.scss';
 
 function LoginPage() {
   const router = useRouter();
+
   const userSingIn = async () => {
     try {
       const result = await signInWithPopup(auth, googleAuthProvider);
       const credential = await GoogleAuthProvider.credentialFromResult(result);
-      localStorage.setItem('BadgeToken', credential?.accessToken as string);
+      const idToken = credential?.idToken as string;
+      const decodeToken = jwtDecode(idToken);
+      document.cookie = `BadgeToken=${idToken}; expires=${new Date(decodeToken.exp! * 1000)}; path=/`;
       router.push('/badges');
     } catch (error) {
       console.error(error);
     }
   };
+
   return (
     <main className={styles.main}>
       <section className={styles.loginSection}>
