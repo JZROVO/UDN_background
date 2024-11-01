@@ -1,22 +1,31 @@
 'use client';
 
-// Related third party imports.
-// import { signInWithPopup } from 'firebase/auth';
 import Image from 'next/image';
+import { useRouter } from 'next/navigation';
+import { signInWithPopup, GoogleAuthProvider } from 'firebase/auth';
 import { Box, Button, Typography } from '@mui/material';
 import GoogleIcon from '@mui/icons-material/Google';
+import { jwtDecode } from 'jwt-decode';
+import { auth, googleAuthProvider } from '@/data/firebase';
 
-// Local application/library specific imports.
-import logo from '../../../public/logo-w.png';
-// import { auth, googleAuthProvider } from "@/utils/firebase";
+import logo from '/public/logo-w.png';
 import styles from './LoginPage.module.scss';
-
-import { useRouter } from 'next/navigation';
-
-// Stateless vars declare.
 
 function LoginPage() {
   const router = useRouter();
+
+  const userSingIn = async () => {
+    try {
+      const result = await signInWithPopup(auth, googleAuthProvider);
+      const credential = await GoogleAuthProvider.credentialFromResult(result);
+      const idToken = credential?.idToken as string;
+      const decodeToken = jwtDecode(idToken);
+      document.cookie = `BadgeToken=${idToken}; expires=${new Date(decodeToken.exp! * 1000)}; path=/`;
+      router.push('/badges');
+    } catch (error) {
+      console.error(error);
+    }
+  };
 
   return (
     <main className={styles.main}>
@@ -40,12 +49,9 @@ function LoginPage() {
         <Button
           size="large"
           startIcon={<GoogleIcon />}
-          // onClick={() => {
-          //   signInWithPopup(auth, googleAuthProvider);
-          // }}
-          onClick={() => router.push('/badges')}
           variant="contained"
           sx={{ backgroundColor: '#bf9932' }}
+          onClick={userSingIn}
         >
           Sign in with google
         </Button>

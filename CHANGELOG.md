@@ -1,3 +1,27 @@
+## 0.2.5 ( 2024-11-01 )
+
+### feat
+
+- 將 LocalStorage 改寫 Cookie
+- 新增 Middleware 檢查 Cookie
+
+### chore
+
+- 新增 jwt-decode 套件
+- 新增 lint-staged 套件
+- 調整 pre-commit 檢查
+
+## 0.2.4 ( 2024-10-29 )
+
+### feat
+
+- 新增用戶 Google SignIn
+- 新增用戶 Google SignOut
+
+### chore
+
+- 新增 Firebase 套件
+
 ## 0.2.3 ( 2024-10-25 )
 
 ### style
