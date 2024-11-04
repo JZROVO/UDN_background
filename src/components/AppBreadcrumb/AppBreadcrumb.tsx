@@ -1,19 +1,31 @@
 'use client';
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { Box, Container, Breadcrumbs, IconButton } from '@mui/material';
 import LogoutIcon from '@mui/icons-material/Logout';
 
 import AppBreadcrumbItem from '../AppBreadcrumbItem';
 
 import routes from '@/data/routes';
+import { auth } from '@/data/firebase';
 
 export default function AppBreadcrumb() {
   const pathname = usePathname();
+  const router = useRouter();
+
   const mainRoute = routes.find((route) => pathname.includes(route.path));
   const childRoute = mainRoute?.children?.find((route) =>
     pathname.includes(route.path)
   );
+
+  const userSignOut = async () => {
+    try {
+      await auth.signOut();
+      document.cookie = `BadgeToken=`;
+      router.push('/');
+    } catch (error) {
+      console.error(error);
+    }
+  };
 
   return (
     <Container
@@ -46,11 +58,12 @@ export default function AppBreadcrumb() {
         )}
       </Breadcrumbs>
       <Box sx={{ mr: { md: '1rem' }, '&:hover': { color: 'primary.main' } }}>
-        <Link href="/" style={{ width: 'unset' }}>
-          <IconButton>
-            <LogoutIcon />
-          </IconButton>
-        </Link>
+        <IconButton
+          onClick={userSignOut}
+          sx={{ mr: '1rem', '&:hover': { color: 'primary.main' } }}
+        >
+          <LogoutIcon />
+        </IconButton>
       </Box>
     </Container>
   );
