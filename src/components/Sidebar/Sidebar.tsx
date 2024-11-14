@@ -42,6 +42,11 @@ export default function Sidebar({
     }
   };
 
+  // 檢查是否子頁面
+  const hasChildren = (children: IRoutes['children']) => {
+    return children && children.some((child) => child.sideBarShow);
+  };
+
   return (
     <>
       <Box
@@ -93,9 +98,11 @@ export default function Sidebar({
                     ? 'secondary.main'
                     : undefined,
                   display: !route.sideBarShow ? 'none' : 'block',
-                  pointerEvents: pathname.startsWith(route.path)
-                    ? 'none'
-                    : 'auto',
+                  pointerEvents:
+                    pathname.startsWith(route.path) &&
+                    !hasChildren(route.children)
+                      ? 'none'
+                      : 'auto',
                   '&:hover': {
                     color: 'secondary.main',
                     textShadow: '#c79b63 1px 0 10px',
@@ -122,10 +129,11 @@ export default function Sidebar({
                     >
                       <route.icon />
                     </ListItemIcon>
-                    <ListItemText primary={route.label} />
-                    {route.children?.some(
-                      (child) => child.sideBarShow === true
-                    ) &&
+                    <ListItemText
+                      primary={route.label}
+                      sx={{ marginRight: '0.5rem' }}
+                    />
+                    {hasChildren(route.children) &&
                       (collapseState[route.id] ? (
                         <ExpandLess />
                       ) : (

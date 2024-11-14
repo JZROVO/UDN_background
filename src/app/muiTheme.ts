@@ -17,6 +17,9 @@ const muiTheme = createTheme({
     secondary: {
       main: '#c79b63',
     },
+    info: {
+      main: '#bababa',
+    },
   },
   breakpoints: {
     values: {

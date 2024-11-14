@@ -13,6 +13,14 @@ const routes: IRoutes[] = [
     path: '/badges',
     icon: LocalPoliceIcon,
     sideBarShow: true,
+    children: [
+      {
+        id: 'badge-category',
+        label: '分類管理',
+        path: '/badges/badge-category',
+        sideBarShow: true,
+      },
+    ],
   },
   {
     id: 'users-manage',

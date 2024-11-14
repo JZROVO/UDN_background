@@ -6,7 +6,7 @@ import LogoutIcon from '@mui/icons-material/Logout';
 import AppBreadcrumbItem from '../AppBreadcrumbItem';
 
 import routes from '@/data/routes';
-import { auth } from '@/data/firebase';
+import { auth } from '@/lib/firebase';
 
 export default function AppBreadcrumb() {
   const pathname = usePathname();

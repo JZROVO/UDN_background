@@ -4,7 +4,7 @@ export interface IRoutes {
   path: string;
   icon: SvgIconComponent;
   sideBarShow: boolean;
-  children?: Omit<ISidebarNavigation, 'icon'>[];
+  children?: Omit<IRoutes, icon | children>[];
 }
 
 export interface IBadge {

@@ -6,15 +6,15 @@ import { signInWithPopup, GoogleAuthProvider } from 'firebase/auth';
 import { Box, Button, Typography } from '@mui/material';
 import GoogleIcon from '@mui/icons-material/Google';
 import { jwtDecode } from 'jwt-decode';
-import { auth, googleAuthProvider } from '@/data/firebase';
+import { auth, googleAuthProvider } from '@/lib/firebase';
 
 import logo from '/public/logo-w.png';
-import styles from './LoginPage.module.scss';
+import styles from './SignInPage.module.scss';
 
-function LoginPage() {
+function SignInPage() {
   const router = useRouter();
 
-  const userSingIn = async () => {
+  const userSignIn = async () => {
     try {
       const result = await signInWithPopup(auth, googleAuthProvider);
       const credential = await GoogleAuthProvider.credentialFromResult(result);
@@ -51,7 +51,7 @@ function LoginPage() {
           startIcon={<GoogleIcon />}
           variant="contained"
           sx={{ backgroundColor: '#bf9932' }}
-          onClick={userSingIn}
+          onClick={userSignIn}
         >
           Sign in with google
         </Button>
@@ -60,4 +60,4 @@ function LoginPage() {
   );
 }
 
-export default LoginPage;
+export default SignInPage;

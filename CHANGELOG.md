@@ -1,3 +1,20 @@
+## 0.2.6 ( 2024-11-04 )
+
+### style
+
+- 調整新增、編輯徽章的圖片上傳樣式
+- 調整 SideBar 展開邏輯
+
+### refactor
+
+- 修正變數命名錯誤 userSingIn > userSignIn
+
+### docs
+
+- 調整 login 檔案命名
+- 調整 firebase.ts 檔案資料夾位置
+- 補充 README 文件說明
+
 ## 0.2.5 ( 2024-11-01 )
 
 ### feat
