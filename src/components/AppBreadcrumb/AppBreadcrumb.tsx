@@ -33,7 +33,7 @@ export default function AppBreadcrumb() {
       sx={{
         py: '1rem',
         boxShadow: { md: '0 0 3px #000' },
-        backgroundColor: '#d8d8d8',
+        backgroundColor: '#fff',
         position: 'sticky',
         top: 0,
         zIndex: 1,

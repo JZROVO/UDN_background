@@ -6,6 +6,7 @@ const notoSansTc = Noto_Sans_TC({
   subsets: ['latin'],
 });
 
+// Mui 全域設定
 const muiTheme = createTheme({
   typography: {
     fontFamily: `${notoSansTc.style.fontFamily}`,
@@ -38,9 +39,6 @@ const muiTheme = createTheme({
           text-decoration: none;
           color: inherit;
         },
-        body {
-          background-color: #d8d8d8;
-        }
       `,
     },
   },

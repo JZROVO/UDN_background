@@ -1,5 +1,6 @@
 'use client';
 
+import { useRouter } from 'next/navigation';
 import {
   Box,
   Button,
@@ -20,13 +21,11 @@ import {
   TableRow,
   TableCell,
   TableBody,
-  Switch,
   Stack,
 } from '@mui/material';
-
 import CloseIcon from '@mui/icons-material/Close';
 
-import { useRouter } from 'next/navigation';
+import IosSwitch from '@/components/IosSwitch';
 
 export default function UserIdModal() {
   const router = useRouter();
@@ -253,27 +252,29 @@ export default function UserIdModal() {
                     >
                       加入黑名單
                     </Typography>
-                    <Stack
-                      direction="row"
-                      justifyContent="space-between"
-                      alignItems="center"
-                      spacing={1}
-                    >
-                      <Typography sx={{ fontSize: '1rem' }}>
-                        不再寄送Email
-                      </Typography>
-                      <Switch defaultChecked color="success" />
-                    </Stack>
-                    <Stack
-                      direction="row"
-                      justifyContent="space-between"
-                      alignItems="center"
-                      spacing={1}
-                    >
-                      <Typography sx={{ fontSize: '1rem' }}>
-                        不再寄送SMS
-                      </Typography>
-                      <Switch defaultChecked color="success" />
+                    <Stack direction="column" spacing={3}>
+                      <Stack
+                        direction="row"
+                        justifyContent="space-between"
+                        alignItems="center"
+                        spacing={1}
+                      >
+                        <Typography sx={{ fontSize: '1rem' }}>
+                          不再寄送Email
+                        </Typography>
+                        <IosSwitch />
+                      </Stack>
+                      <Stack
+                        direction="row"
+                        justifyContent="space-between"
+                        alignItems="center"
+                        spacing={1}
+                      >
+                        <Typography sx={{ fontSize: '1rem' }}>
+                          不再寄送SMS
+                        </Typography>
+                        <IosSwitch />
+                      </Stack>
                     </Stack>
                   </CardContent>
                 </Card>

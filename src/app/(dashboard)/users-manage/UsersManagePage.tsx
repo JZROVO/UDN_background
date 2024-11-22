@@ -1,4 +1,5 @@
 'use client';
+import Link from 'next/link';
 import {
   Box,
   Button,
@@ -15,29 +16,34 @@ import {
   Select,
   Stack,
   MenuItem,
-  Pagination,
+  // Pagination,
 } from '@mui/material';
 
-import { TableActions, TableActionsLink } from '@/components/Tables';
+/**
+ * @description 用不到後可刪除
+ */
+// import { TableActions, TableActionsLink } from '@/components/Tables';
 
-import { useTableAction } from '@/hooks/useTableAction';
+// import { useTableAction } from '@/hooks/useTableAction';
 
-import { ITableActionsLink } from '@/types/table';
+// import { ITableActionsLink } from '@/types/table';
 
-const actionsItem: ITableActionsLink[] = [
-  {
-    state: 'user-info',
-    name: '用戶資訊',
-    mainHref: '/users-manage/user-info?userId=',
-  },
-  {
-    state: 'user-subscription',
-    name: '訂閱電子報',
-    mainHref: '/users-manage/user-subscription?userId=',
-  },
-];
+// const actionsItem: ITableActionsLink[] = [
+//   {
+//     state: 'user-info',
+//     name: '用戶資訊',
+//     mainHref: '/users-manage/user-info?userId=',
+//   },
+//   {
+//     state: 'user-subscription',
+//     name: '訂閱電子報',
+//     mainHref: '/users-manage/user-subscription?userId=',
+//   },
+// ];
 
-// ------------------FAKE------------------
+/**
+ * @description 假資料創建
+ */
 function createData(
   name: string,
   category: string,
@@ -48,6 +54,9 @@ function createData(
   return { name, category, condition, limited, startDate };
 }
 
+/**
+ * @description 假資料創建
+ */
 const rows = [
   createData('Dog', 'Dog@mail', '0988888888', '訂戶', '2024.08.12'),
   createData('Cat', 'Cat@mail', '0988888888', '訂戶', '2024.08.12'),
@@ -55,11 +64,10 @@ const rows = [
   createData('Sheep', 'Sheep@mail', '0988888888', '訂戶', '2024.08.12'),
   createData('Kitten', 'Kitten@mail', '0988888888', '訂戶', '2024.08.12'),
 ];
-// ------------------FAKE------------------
 
 function UsersManagePage() {
-  const { anchorEl, openMenu, actionOpenHandler, actionCloseHandler } =
-    useTableAction(actionsItem.length);
+  // const { anchorEl, openMenu, actionOpenHandler, actionCloseHandler } =
+  //   useTableAction(actionsItem.length);
 
   return (
     <Container maxWidth="xl" sx={{ my: '1rem' }}>
@@ -121,7 +129,11 @@ function UsersManagePage() {
                 <TableCell align="center">{row.limited}</TableCell>
                 <TableCell align="center">{row.startDate}</TableCell>
                 <TableCell align="center">
-                  <TableActions
+                  <Link href={`/users-manage/user-info?userId=${index}`}>
+                    <Button variant="outlined">查看</Button>
+                  </Link>
+                  {/* more action */}
+                  {/* <TableActions
                     index={index}
                     anchorEl={anchorEl[index]}
                     openMenu={openMenu[index]}
@@ -138,21 +150,22 @@ function UsersManagePage() {
                         {item.name}
                       </TableActionsLink>
                     ))}
-                  </TableActions>
+                  </TableActions> */}
                 </TableCell>
               </TableRow>
             ))}
           </TableBody>
         </Table>
       </TableContainer>
-      <Stack
+      {/* 分頁 */}
+      {/* <Stack
         direction="row"
         justifyContent="center"
         spacing={2}
         sx={{ mt: '1.5rem' }}
       >
         <Pagination count={10} />
-      </Stack>
+      </Stack> */}
     </Container>
   );
 }

@@ -49,14 +49,14 @@ const routes: IRoutes[] = [
     label: '通知提醒',
     path: '/notification',
     icon: NotificationsIcon,
-    sideBarShow: false,
+    sideBarShow: true,
   },
   {
     id: 'report-analysis',
     label: '報表分析',
     path: '/report',
     icon: AnalyticsIcon,
-    sideBarShow: false,
+    sideBarShow: true,
   },
 ];
 

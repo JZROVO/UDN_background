@@ -19,6 +19,7 @@ import {
   Stack,
   MenuItem,
   Pagination,
+  SelectChangeEvent,
 } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
 import DeleteIcon from '@mui/icons-material/Delete';
@@ -119,6 +120,11 @@ function BadgesPage() {
       setIsConfirmDialog(true);
     }
   };
+
+  const [filter, setFilter] = useState('');
+  const handleFilter = (e: SelectChangeEvent) => {
+    setFilter(e.target.value);
+  };
   return (
     <>
       <BadgeDialog
@@ -135,7 +141,10 @@ function BadgesPage() {
         <Box sx={{ my: '2.5rem' }}>
           <Grid2 container spacing={4} sx={{ mb: '1rem' }}>
             <Grid2 size={{ xs: 12, lg: 6, xl: 4 }}>
-              <InputLabel htmlFor="search-badge" sx={{ flexGrow: '1' }}>
+              <InputLabel
+                htmlFor="search-badge"
+                sx={{ flexGrow: '1', color: 'black' }}
+              >
                 搜尋
               </InputLabel>
               <Stack direction="row">
@@ -143,17 +152,41 @@ function BadgesPage() {
                   id="search-badge"
                   placeholder="請輸入徽章名稱"
                   size="small"
-                  sx={{ width: '100%' }}
+                  sx={{
+                    width: '100%',
+                    '.MuiOutlinedInput-root': {
+                      borderTopRightRadius: 0,
+                      borderBottomRightRadius: 0,
+                    },
+                  }}
                 />
-                <Button type="button" variant="contained" size="small">
+                <Button
+                  type="button"
+                  variant="contained"
+                  size="small"
+                  sx={{ borderTopLeftRadius: 0, borderBottomLeftRadius: 0 }}
+                >
                   尋找
                 </Button>
               </Stack>
             </Grid2>
             <Grid2 sx={{ flexGrow: '1' }} size={{ xs: 12, lg: 6 }}>
-              <InputLabel htmlFor="filter-badge">篩選</InputLabel>
-              <Stack direction="row" spacing={3}>
-                <Select size="small" id="filter-badge" value={''} fullWidth>
+              <InputLabel htmlFor="filter-badge" sx={{ color: 'black' }}>
+                篩選
+              </InputLabel>
+              <Stack direction="row">
+                <Select
+                  displayEmpty
+                  id="filter-badge"
+                  value={filter}
+                  onChange={handleFilter}
+                  size="small"
+                  fullWidth
+                  sx={{ borderTopRightRadius: 0, borderBottomRightRadius: 0 }}
+                >
+                  <MenuItem value="" disabled>
+                    選擇一個
+                  </MenuItem>
                   <MenuItem value="新手成就">新手成就</MenuItem>
                   <MenuItem value="成長">成長</MenuItem>
                   <MenuItem value="行為分析">行為分析</MenuItem>
@@ -161,7 +194,12 @@ function BadgesPage() {
                 <TextField
                   id="search-badge"
                   size="small"
-                  sx={{ width: '100%' }}
+                  sx={{
+                    width: '100%',
+                    '.MuiOutlinedInput-root': {
+                      borderRadius: 0,
+                    },
+                  }}
                 />
               </Stack>
             </Grid2>
