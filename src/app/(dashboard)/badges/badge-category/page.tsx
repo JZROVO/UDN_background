@@ -1,3 +1,3 @@
-import BadgeCategory from './BadgeCategory';
+import BadgeCategoryPage from './BadgeCategoryPage';
 
-export default BadgeCategory;
+export default BadgeCategoryPage;

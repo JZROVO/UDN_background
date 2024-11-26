@@ -6,11 +6,3 @@ export interface IRoutes {
   sideBarShow: boolean;
   children?: Omit<IRoutes, icon | children>[];
 }
-
-export interface IBadge {
-  name: string;
-  category: string;
-  condition: string;
-  limited: string;
-  endDate: string;
-}

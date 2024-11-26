@@ -21,7 +21,7 @@ function SignInPage() {
       const idToken = credential?.idToken as string;
       const decodeToken = jwtDecode(idToken);
       document.cookie = `BadgeToken=${idToken}; expires=${new Date(decodeToken.exp! * 1000)}; path=/`;
-      router.push('/badges');
+      router.push('/badges/badge-add');
     } catch (error) {
       console.error(error);
     }
@@ -44,7 +44,7 @@ function SignInPage() {
           fontWeight="bold"
           fontSize={{ xs: 22, sm: 28 }}
         >
-          徽章後台管理 - 登入
+          {process.env.NEXT_PUBLIC_APP_NAME} - 登入
         </Typography>
         <Button
           size="large"

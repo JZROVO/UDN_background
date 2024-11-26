@@ -6,7 +6,16 @@ import SportsGymnasticsIcon from '@mui/icons-material/SportsGymnastics';
 
 import { IRoutes } from '@/types/interface';
 
-const routes: IRoutes[] = [
+/**
+ * @description 用於顯示在 Sidebar
+ * @description 依照 IRoutes 的格式新增
+ * @description 特殊地方:
+ * - icon - 只會設定在父層
+ * - sideBarShow - 看專案是否需打開，透過 True or False control
+ * - children - 放子層的項目沒有 icon
+ */
+
+export default [
   {
     id: 'badges-management',
     label: '徽章管理',
@@ -15,9 +24,21 @@ const routes: IRoutes[] = [
     sideBarShow: true,
     children: [
       {
+        id: 'badge-add',
+        label: '新增徽章',
+        path: '/badges/badge-add',
+        sideBarShow: true,
+      },
+      {
         id: 'badge-category',
         label: '分類管理',
         path: '/badges/badge-category',
+        sideBarShow: true,
+      },
+      {
+        id: 'badge-get-list',
+        label: '徽章獲得列表',
+        path: '/badges/badge-get-list',
         sideBarShow: true,
       },
     ],
@@ -43,21 +64,27 @@ const routes: IRoutes[] = [
     path: '/user-behavior',
     icon: SportsGymnasticsIcon,
     sideBarShow: true,
+    children: [
+      {
+        id: 'behavior-analysis',
+        label: '行為分析',
+        path: '/user-behavior/behavior-analysis',
+        sideBarShow: false,
+      },
+    ],
   },
   {
     id: 'notification-alert',
     label: '通知提醒',
     path: '/notification',
     icon: NotificationsIcon,
-    sideBarShow: true,
+    sideBarShow: false,
   },
   {
     id: 'report-analysis',
     label: '報表分析',
     path: '/report',
     icon: AnalyticsIcon,
-    sideBarShow: true,
+    sideBarShow: false,
   },
-];
-
-export default routes;
+] as IRoutes[];

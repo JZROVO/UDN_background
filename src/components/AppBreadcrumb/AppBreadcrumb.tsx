@@ -1,6 +1,12 @@
 'use client';
 import { usePathname, useRouter } from 'next/navigation';
-import { Box, Container, Breadcrumbs, IconButton } from '@mui/material';
+import {
+  Box,
+  Container,
+  Breadcrumbs,
+  IconButton,
+  Tooltip,
+} from '@mui/material';
 import LogoutIcon from '@mui/icons-material/Logout';
 
 import AppBreadcrumbItem from '../AppBreadcrumbItem';
@@ -19,8 +25,8 @@ export default function AppBreadcrumb() {
 
   const userSignOut = async () => {
     try {
-      await auth.signOut();
       document.cookie = `BadgeToken=`;
+      await auth.signOut();
       router.push('/');
     } catch (error) {
       console.error(error);
@@ -58,12 +64,14 @@ export default function AppBreadcrumb() {
         )}
       </Breadcrumbs>
       <Box sx={{ mr: { md: '1rem' }, '&:hover': { color: 'primary.main' } }}>
-        <IconButton
-          onClick={userSignOut}
-          sx={{ mr: '1rem', '&:hover': { color: 'primary.main' } }}
-        >
-          <LogoutIcon />
-        </IconButton>
+        <Tooltip title="登出">
+          <IconButton
+            onClick={userSignOut}
+            sx={{ mr: '1rem', '&:hover': { color: 'primary.main' } }}
+          >
+            <LogoutIcon />
+          </IconButton>
+        </Tooltip>
       </Box>
     </Container>
   );

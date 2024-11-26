@@ -9,7 +9,7 @@ export function middleware(request: NextRequest) {
   }
 
   if (cookie?.value && pathname === '/') {
-    return NextResponse.redirect(new URL('/badges', request.url));
+    return NextResponse.redirect(new URL('/badges/badge-add', request.url));
   }
 
   return NextResponse.next();

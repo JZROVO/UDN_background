@@ -39,7 +39,7 @@ export default function UserIdModal() {
         onClose={router.back}
         scroll="body"
       >
-        <Box sx={{}}>
+        <Box>
           <DialogTitle
             sx={{ display: 'flex', justifyContent: 'space-between' }}
           >

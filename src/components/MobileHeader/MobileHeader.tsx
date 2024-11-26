@@ -1,19 +1,14 @@
 'use client';
-import { useState } from 'react';
 import { AppBar, Box, Toolbar, Typography, IconButton } from '@mui/material';
 import Drawer from '@mui/material/Drawer';
 import MenuIcon from '@mui/icons-material/Menu';
 
-import Sidebar from '../Sidebar';
-
-import routes from '@/data/routes';
+import { Sidebar } from '@/components/Sidebar';
+import { useToggle } from '@/hooks';
 
 function MobileHeader() {
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [menuOpen, handleMenuOpen, handleMenuClose] = useToggle();
 
-  const menuHandle = () => {
-    setMenuOpen((pre) => !pre);
-  };
   return (
     <>
       <AppBar position="sticky" sx={{ flexGrow: 1, display: { md: 'none' } }}>
@@ -23,20 +18,18 @@ function MobileHeader() {
             color="inherit"
             aria-label="menu"
             sx={{ mr: 2 }}
-            onClick={menuHandle}
+            onClick={handleMenuOpen}
           >
             <MenuIcon />
           </IconButton>
           <Typography variant="h6" color="inherit" component="h1">
-            徽章後台管理(beat v1.0)
+            {`${process.env.NEXT_PUBLIC_APP_NAME}(${process.env.NEXT_PUBLIC_APP_VERSION})`}
           </Typography>
         </Toolbar>
       </AppBar>
-      <Drawer open={menuOpen} onClose={menuHandle}>
+      <Drawer open={menuOpen} onClose={handleMenuClose}>
         <Box sx={{ minWidth: 250 }}>
-          <Sidebar routes={routes} onMobileClose={menuHandle}>
-            徽章後台管理 <br /> (beat v1.0)
-          </Sidebar>
+          <Sidebar onMobileClose={handleMenuClose} />
         </Box>
       </Drawer>
     </>

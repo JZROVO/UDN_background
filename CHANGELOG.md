@@ -1,3 +1,18 @@
+## 0.2.8 ( 2024-11-21 )
+
+### refactor
+
+- 重構 Dialog Hook 更改為 Toggle Hook
+
+### style
+
+- 新增 SidebarList 元件
+- 新增徽章獲得列表頁面
+- 新增用戶行為分析頁面
+- 調整新增徽章頁面、路由
+- Table Head 改 Map 渲染
+- Category Dialog 切版
+
 ## 0.2.7 ( 2024-11-07 )
 
 ### feat

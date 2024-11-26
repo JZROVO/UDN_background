@@ -1,3 +1,4 @@
-import Sidebar from './Sidebar';
+import Sidebar from './SidebarMain';
+import SidebarList from './SidebarList';
 
-export default Sidebar;
+export { Sidebar, SidebarList };
