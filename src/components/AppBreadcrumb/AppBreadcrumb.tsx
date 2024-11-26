@@ -1,12 +1,18 @@
 'use client';
 import { usePathname, useRouter } from 'next/navigation';
-import { Container, Breadcrumbs, IconButton } from '@mui/material';
+import {
+  Box,
+  Container,
+  Breadcrumbs,
+  IconButton,
+  Tooltip,
+} from '@mui/material';
 import LogoutIcon from '@mui/icons-material/Logout';
 
 import AppBreadcrumbItem from '../AppBreadcrumbItem';
 
 import routes from '@/data/routes';
-import { auth } from '@/data/firebase';
+import { auth } from '@/lib/firebase';
 
 export default function AppBreadcrumb() {
   const pathname = usePathname();
@@ -19,8 +25,8 @@ export default function AppBreadcrumb() {
 
   const userSignOut = async () => {
     try {
-      await auth.signOut();
       document.cookie = `BadgeToken=`;
+      await auth.signOut();
       router.push('/');
     } catch (error) {
       console.error(error);
@@ -33,7 +39,7 @@ export default function AppBreadcrumb() {
       sx={{
         py: '1rem',
         boxShadow: { md: '0 0 3px #000' },
-        backgroundColor: '#d8d8d8',
+        backgroundColor: '#fff',
         position: 'sticky',
         top: 0,
         zIndex: 1,
@@ -57,12 +63,16 @@ export default function AppBreadcrumb() {
           <AppBreadcrumbItem>{childRoute?.label}</AppBreadcrumbItem>
         )}
       </Breadcrumbs>
-      <IconButton
-        onClick={userSignOut}
-        sx={{ mr: '1rem', '&:hover': { color: 'primary.main' } }}
-      >
-        <LogoutIcon />
-      </IconButton>
+      <Box sx={{ mr: { md: '1rem' }, '&:hover': { color: 'primary.main' } }}>
+        <Tooltip title="登出">
+          <IconButton
+            onClick={userSignOut}
+            sx={{ mr: '1rem', '&:hover': { color: 'primary.main' } }}
+          >
+            <LogoutIcon />
+          </IconButton>
+        </Tooltip>
+      </Box>
     </Container>
   );
 }

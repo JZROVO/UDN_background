@@ -1,3 +1,47 @@
+## 0.2.8 ( 2024-11-21 )
+
+### refactor
+
+- 重構 Dialog Hook 更改為 Toggle Hook
+
+### style
+
+- 新增 SidebarList 元件
+- 新增徽章獲得列表頁面
+- 新增用戶行為分析頁面
+- 調整新增徽章頁面、路由
+- Table Head 改 Map 渲染
+- Category Dialog 切版
+
+## 0.2.7 ( 2024-11-07 )
+
+### feat
+
+- 新增 Dialog Hook
+
+### style
+
+- 新增徽章類別頁面
+- 新增卡片共用元件
+- 修正輸入框圓角
+
+## 0.2.6 ( 2024-11-04 )
+
+### style
+
+- 調整新增、編輯徽章的圖片上傳樣式
+- 調整 SideBar 展開邏輯
+
+### refactor
+
+- 修正變數命名錯誤 userSingIn > userSignIn
+
+### docs
+
+- 調整 login 檔案命名
+- 調整 firebase.ts 檔案資料夾位置
+- 補充 README 文件說明
+
 ## 0.2.5 ( 2024-11-01 )
 
 ### feat

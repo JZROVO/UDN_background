@@ -1,4 +1,8 @@
+'use client';
+
+import { useRouter } from 'next/navigation';
 import {
+  Button,
   Container,
   Grid2,
   Card,
@@ -12,9 +16,14 @@ import {
   TableContainer,
   TableHead,
   TableRow,
+  Stack,
 } from '@mui/material';
 
+import IosSwitch from '@/components/IosSwitch';
+
 function UserInfo() {
+  const router = useRouter();
+
   return (
     <Container maxWidth={false} sx={{ my: '1rem' }}>
       <Grid2 container spacing={4}>
@@ -39,6 +48,7 @@ function UserInfo() {
                     fullWidth
                     disabled
                     value="待輸入"
+                    size="small"
                   />
                 </Grid2>
                 <Grid2 size={{ xs: 12, lg: 6 }}>
@@ -48,6 +58,7 @@ function UserInfo() {
                     fullWidth
                     disabled
                     value="待輸入"
+                    size="small"
                   />
                 </Grid2>
                 <Grid2 size={{ xs: 12, lg: 6 }}>
@@ -57,6 +68,7 @@ function UserInfo() {
                     fullWidth
                     disabled
                     value="待輸入"
+                    size="small"
                   />
                 </Grid2>
                 <Grid2 size={{ xs: 12, lg: 6 }}>
@@ -66,6 +78,7 @@ function UserInfo() {
                     fullWidth
                     disabled
                     value="待輸入"
+                    size="small"
                   />
                 </Grid2>
                 <Grid2 size={12}>
@@ -75,6 +88,7 @@ function UserInfo() {
                     fullWidth
                     disabled
                     value="待輸入"
+                    size="small"
                   />
                 </Grid2>
                 <Grid2 size={{ xs: 12, lg: 6 }}>
@@ -84,6 +98,7 @@ function UserInfo() {
                     fullWidth
                     disabled
                     value="待輸入"
+                    size="small"
                   />
                 </Grid2>
                 <Grid2 size={{ xs: 12, lg: 6 }} sx={{ alignSelf: 'end' }}>
@@ -95,6 +110,7 @@ function UserInfo() {
                     fullWidth
                     disabled
                     value="待輸入"
+                    size="small"
                   />
                 </Grid2>
               </Grid2>
@@ -205,81 +221,70 @@ function UserInfo() {
             </CardContent>
           </Card>
         </Grid2>
-        {/* <Grid2 size={12}>
-          <Card sx={{ height: '100%' }}>
+        <Grid2 size={{ xl: 6 }} sx={{ width: '100%' }}>
+          <Card
+            sx={{
+              height: '100%',
+              borderRadius: '0.5rem',
+              boxShadow: '0px 0px 0px 1px #d8d8d8',
+            }}
+          >
             <Typography
               variant="h3"
               sx={{
                 padding: '1rem',
                 fontSize: '1.125rem',
-                backgroundColor: '#1F242A',
-                color: '#fff',
+                fontWeight: '700',
               }}
             >
-              上傳圖片
+              進階設定
             </Typography>
             <CardContent>
-              <Grid2 container spacing={2}>
-                <Grid2 size={{ xs: 12, md: 6 }}>
-                  <InputLabel htmlFor="badge-done-image">完成獲得</InputLabel>
-                  <Box sx={{ display: 'inline-block' }}>
-                    <OutlinedInput
-                      type="file"
-                      id="badge-done-image"
-                      fullWidth
-                      sx={{ display: 'none' }}
-                    ></OutlinedInput>
-                    <InputLabel
-                      htmlFor="badge-done-image"
-                      sx={{
-                        border: '1px solid gray',
-                        borderRadius: '5px',
-                        width: '100px',
-                        height: '100px',
-                        display: 'flex',
-                        justifyContent: 'center',
-                        alignItems: 'center',
-                      }}
-                    >
-                      上傳圖片
-                    </InputLabel>
-                  </Box>
-                </Grid2>
-                <Grid2 size={{ xs: 12, md: 6 }}>
-                  <InputLabel htmlFor="badge-notDone-image">未獲得</InputLabel>
-                  <Box sx={{ display: 'inline-block' }}>
-                    <OutlinedInput
-                      type="file"
-                      id="badge-done-image"
-                      fullWidth
-                      sx={{ display: 'none' }}
-                    ></OutlinedInput>
-                    <InputLabel
-                      htmlFor="badge-done-image"
-                      sx={{
-                        border: '1px solid gray',
-                        borderRadius: '5px',
-                        width: '100px',
-                        height: '100px',
-                        display: 'flex',
-                        justifyContent: 'center',
-                        alignItems: 'center',
-                      }}
-                    >
-                      上傳圖片
-                    </InputLabel>
-                  </Box>
-                </Grid2>
-              </Grid2>
+              <Typography
+                variant="h6"
+                sx={{
+                  py: '1rem',
+                  fontWeight: '500',
+                }}
+              >
+                加入黑名單
+              </Typography>
+              <Stack direction="column" spacing={3}>
+                <Stack
+                  direction="row"
+                  justifyContent="space-between"
+                  alignItems="center"
+                  spacing={1}
+                >
+                  <Typography sx={{ fontSize: '1rem' }}>
+                    不再寄送Email
+                  </Typography>
+                  <IosSwitch />
+                </Stack>
+                <Stack
+                  direction="row"
+                  justifyContent="space-between"
+                  alignItems="center"
+                  spacing={1}
+                >
+                  <Typography sx={{ fontSize: '1rem' }}>不再寄送SMS</Typography>
+                  <IosSwitch />
+                </Stack>
+              </Stack>
             </CardContent>
           </Card>
         </Grid2>
-        <Grid2 size={12} container spacing={2} sx={{ justifyContent: 'end' }}>
-          <Button variant="outlined" color="error">
-            刪除
+        <Grid2
+          size={12}
+          sx={{ display: 'flex', justifyContent: 'end', gap: '1rem' }}
+        >
+          <Button onClick={router.back} variant="outlined">
+            關閉
           </Button>
-          <Button variant="contained">儲存</Button>
-        </Grid2> */}
+          <Button onClick={router.back} variant="contained">
+            儲存
+          </Button>
+        </Grid2>
       </Grid2>
     </Container>
   );

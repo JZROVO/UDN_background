@@ -1,6 +1,6 @@
 import { PropsWithChildren, ReactNode } from 'react';
 
-export default function BadgesLayout({
+export default function UserBehaviorLayout({
   children,
   dialog,
 }: PropsWithChildren<{ dialog: ReactNode }>) {

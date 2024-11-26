@@ -3,13 +3,11 @@ import type { Metadata } from 'next';
 import { Box, Stack } from '@mui/material';
 
 import MobileHeader from '@/components/MobileHeader';
-import Sidebar from '@/components/Sidebar';
 import AppBreadcrumb from '@/components/AppBreadcrumb';
-
-import routes from '@/data/routes';
+import { Sidebar } from '@/components/Sidebar';
 
 export const metadata: Metadata = {
-  title: '徽章管理系統－後台｜聯合報',
+  title: '徽章管理系統｜聯合報',
 };
 export default function DashboardLayout({ children }: PropsWithChildren) {
   return (
@@ -19,7 +17,7 @@ export default function DashboardLayout({ children }: PropsWithChildren) {
           component="aside"
           sx={{ flexShrink: '0', display: { xs: 'none', md: 'block' } }}
         >
-          <Sidebar routes={routes}>徽章後台管理(beat v1.0)</Sidebar>
+          <Sidebar />
         </Box>
         <MobileHeader />
         <Box sx={{ flexGrow: '1' }}>

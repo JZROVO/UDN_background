@@ -18,7 +18,7 @@ import {
   Select,
   Stack,
   MenuItem,
-  Pagination,
+  SelectChangeEvent,
 } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
 import DeleteIcon from '@mui/icons-material/Delete';
@@ -28,9 +28,11 @@ import BadgeDialog from '@/components/BadgeDialog';
 import ConfirmDialog from '@/components/ConfirmDialog';
 import { TableActions, TableActionsButton } from '@/components/Tables';
 
-import { useTableAction } from '@/hooks/useTableAction';
+import { useTableAction } from '@/hooks';
 import { ITableActionsButton } from '@/types/table';
-import { IBadge } from '@/types/interface';
+import { IBadge } from '@/types/badge';
+import { BadgeAddSearch } from '@/types/enum';
+
 const actionsItem: ITableActionsButton[] = [
   {
     state: 'editor',
@@ -87,7 +89,9 @@ const rows = [
 ];
 // ---------FAKE---------------------
 
-function BadgesPage() {
+const tableHeadList = ['名稱', '分類', '獲得條件', '限定身分', '有限期限', ''];
+
+export default function BadgeAddPage() {
   const { anchorEl, openMenu, actionOpenHandler, actionCloseHandler } =
     useTableAction(actionsItem.length);
 
@@ -102,7 +106,7 @@ function BadgesPage() {
     }, 500);
   };
 
-  // 確認對話框
+  // 刪除對話框
   const [isConfirmDialog, setIsConfirmDialog] = useState(false);
   const handleCloseConfirmDialog = () => {
     setIsConfirmDialog(false);
@@ -110,7 +114,6 @@ function BadgesPage() {
       setSelectedBadge(null);
     }, 300);
   };
-
   const handleOpenDialog = (state: string, badgeData: IBadge | null) => {
     setSelectedBadge(badgeData);
     if (state === 'add' || state === 'editor') {
@@ -118,6 +121,11 @@ function BadgesPage() {
     } else if (state === 'delete') {
       setIsConfirmDialog(true);
     }
+  };
+
+  const [filter, setFilter] = useState('');
+  const handleFilter = (e: SelectChangeEvent) => {
+    setFilter(e.target.value);
   };
   return (
     <>
@@ -129,62 +137,73 @@ function BadgesPage() {
       <ConfirmDialog
         open={isConfirmDialog}
         onClose={handleCloseConfirmDialog}
-        badgeData={selectedBadge}
+        data={selectedBadge}
       />
       <Container maxWidth="xl" sx={{ my: '1.5rem' }}>
         <Box sx={{ my: '2.5rem' }}>
           <Grid2 container spacing={4} sx={{ mb: '1rem' }}>
-            <Grid2 size={{ xs: 12, lg: 6, xl: 4 }}>
-              <InputLabel htmlFor="search-badge" sx={{ flexGrow: '1' }}>
+            <Grid2 size={{ xs: 12, lg: 6, xl: 6 }}>
+              <InputLabel
+                htmlFor="search-badge"
+                sx={{ flexGrow: '1', color: 'black' }}
+              >
                 搜尋
               </InputLabel>
               <Stack direction="row">
-                <TextField
-                  id="search-badge"
-                  placeholder="請輸入徽章名稱"
+                <Select
+                  displayEmpty
+                  id="filter-badge"
+                  value={filter}
+                  onChange={handleFilter}
                   size="small"
-                  sx={{ width: '100%' }}
-                />
-                <Button type="button" variant="contained" size="small">
-                  尋找
-                </Button>
-              </Stack>
-            </Grid2>
-            <Grid2 sx={{ flexGrow: '1' }} size={{ xs: 12, lg: 6 }}>
-              <InputLabel htmlFor="filter-badge">篩選</InputLabel>
-              <Stack direction="row" spacing={3}>
-                <Select size="small" id="filter-badge" value={''} fullWidth>
-                  <MenuItem value="新手成就">新手成就</MenuItem>
-                  <MenuItem value="成長">成長</MenuItem>
-                  <MenuItem value="行為分析">行為分析</MenuItem>
+                  fullWidth
+                  sx={{ borderTopRightRadius: 0, borderBottomRightRadius: 0 }}
+                >
+                  <MenuItem value="" disabled>
+                    輸入搜尋項目
+                  </MenuItem>
+                  {Object.keys(BadgeAddSearch)
+                    .filter((item) => isNaN(Number(item)))
+                    .map((category) => (
+                      <MenuItem key={category} value={category}>
+                        {category}
+                      </MenuItem>
+                    ))}
                 </Select>
                 <TextField
                   id="search-badge"
+                  placeholder={filter ? `請輸入${filter}` : '請先選擇搜尋項目'}
                   size="small"
-                  sx={{ width: '100%' }}
+                  sx={{
+                    width: '100%',
+                    '.MuiOutlinedInput-root': {
+                      borderRadius: 0,
+                    },
+                  }}
+                  disabled={!filter}
                 />
-              </Stack>
-            </Grid2>
-            <Grid2
-              size={{ xs: 12, xl: 2 }}
-              sx={{
-                display: 'flex',
-                justifyContent: 'end',
-                alignItems: 'end',
-                flexShrink: '0',
-              }}
-            >
-              <Box sx={{ alignSelf: 'end' }}>
                 <Button
                   type="button"
                   variant="contained"
-                  onClick={() => handleOpenDialog('add', null)}
+                  size="small"
+                  sx={{ borderTopLeftRadius: 0, borderBottomLeftRadius: 0 }}
                 >
-                  <AddIcon />
-                  新增徽章
+                  查詢
                 </Button>
-              </Box>
+              </Stack>
             </Grid2>
+          </Grid2>
+          <Grid2 size={{ xs: 12, xl: 2 }}>
+            <Box sx={{ alignSelf: 'end' }}>
+              <Button
+                type="button"
+                variant="contained"
+                startIcon={<AddIcon />}
+                onClick={() => handleOpenDialog('add', null)}
+              >
+                新增徽章
+              </Button>
+            </Box>
           </Grid2>
         </Box>
 
@@ -192,12 +211,11 @@ function BadgesPage() {
           <Table sx={{ minWidth: 500 }} aria-label="simple table">
             <TableHead>
               <TableRow>
-                <TableCell align="center">名稱</TableCell>
-                <TableCell align="center">分類</TableCell>
-                <TableCell align="center">獲得條件</TableCell>
-                <TableCell align="center">限定身分</TableCell>
-                <TableCell align="center">有效期限</TableCell>
-                <TableCell></TableCell>
+                {tableHeadList.map((head) => (
+                  <TableCell align="center" key={head}>
+                    {head}
+                  </TableCell>
+                ))}
               </TableRow>
             </TableHead>
             <TableBody>
@@ -240,17 +258,7 @@ function BadgesPage() {
             </TableBody>
           </Table>
         </TableContainer>
-        <Stack
-          direction="row"
-          justifyContent="center"
-          spacing={2}
-          sx={{ mt: '1.5rem' }}
-        >
-          <Pagination count={10} />
-        </Stack>
       </Container>
     </>
   );
 }
-
-export default BadgesPage;

@@ -35,10 +35,16 @@
 該檔案請跟冠儒拿
 ```
 
-- .env
+- .env.local  
+  參數值請至 [Firebase](https://console.firebase.google.com/u/0/project/digital-transformation-309311/settings/general/web:ZjM3N2IzMWYtNWY0NS00N2Q5LWFkZDYtODU2MmNlOTUxN2E3 'Firebase') 拿
 
 ```
-
+NEXT_PUBLIC_apiKey
+NEXT_PUBLIC_authDomain
+NEXT_PUBLIC_projectId
+NEXT_PUBLIC_storageBucket
+NEXT_PUBLIC_messagingSenderId
+NEXT_PUBLIC_appId
 ```
 
 ## 🌏啟動後

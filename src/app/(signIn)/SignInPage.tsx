@@ -6,22 +6,22 @@ import { signInWithPopup, GoogleAuthProvider } from 'firebase/auth';
 import { Box, Button, Typography } from '@mui/material';
 import GoogleIcon from '@mui/icons-material/Google';
 import { jwtDecode } from 'jwt-decode';
-import { auth, googleAuthProvider } from '@/data/firebase';
+import { auth, googleAuthProvider } from '@/lib/firebase';
 
 import logo from '/public/logo-w.png';
-import styles from './LoginPage.module.scss';
+import styles from './SignInPage.module.scss';
 
-function LoginPage() {
+function SignInPage() {
   const router = useRouter();
 
-  const userSingIn = async () => {
+  const userSignIn = async () => {
     try {
       const result = await signInWithPopup(auth, googleAuthProvider);
       const credential = await GoogleAuthProvider.credentialFromResult(result);
       const idToken = credential?.idToken as string;
       const decodeToken = jwtDecode(idToken);
       document.cookie = `BadgeToken=${idToken}; expires=${new Date(decodeToken.exp! * 1000)}; path=/`;
-      router.push('/badges');
+      router.push('/badges/badge-add');
     } catch (error) {
       console.error(error);
     }
@@ -44,14 +44,14 @@ function LoginPage() {
           fontWeight="bold"
           fontSize={{ xs: 22, sm: 28 }}
         >
-          徽章後台管理 - 登入
+          {process.env.NEXT_PUBLIC_APP_NAME} - 登入
         </Typography>
         <Button
           size="large"
           startIcon={<GoogleIcon />}
           variant="contained"
           sx={{ backgroundColor: '#bf9932' }}
-          onClick={userSingIn}
+          onClick={userSignIn}
         >
           Sign in with google
         </Button>
@@ -60,4 +60,4 @@ function LoginPage() {
   );
 }
 
-export default LoginPage;
+export default SignInPage;
