@@ -1,7 +1,8 @@
 'use client';
-import { useState, MouseEventHandler } from 'react';
+import { useState, MouseEventHandler, useEffect } from 'react';
 import {
   Container,
+  Checkbox,
   Box,
   Grid2,
   InputLabel,
@@ -18,49 +19,18 @@ import {
   TableCell,
   TableBody,
   Paper,
+  ListItemText,
 } from '@mui/material';
 
-const fakeData = [
-  {
-    badge: '教育達人',
-    account: '7fc9595d',
-    state: 1,
-    getTime: '2024.03.02 23:59',
-  },
-  {
-    badge: '教育達人',
-    account: '37d21368',
-    state: 0,
-    getTime: '2024.03.02 23:59',
-  },
-  {
-    badge: '國際達人',
-    account: 'p_0910666889mibbhhb2',
-    state: 1,
-    getTime: '2024.03.02 23:59',
-  },
-  {
-    badge: '財經達人',
-    account: 'abef1314',
-    state: 1,
-    getTime: '2024.03.02 23:59',
-  },
-  {
-    badge: '新手成就',
-    account: 'G_0910666889mibbhhb2',
-    state: 0,
-    getTime: '2024.03.02 23:59',
-  },
-  {
-    badge: '教育達人',
-    account: '37d21368',
-    state: 0,
-    getTime: '2024.03.02 23:59',
-  },
-];
+import { SelectChangeEvent } from '@mui/material/Select';
+
+import { IBadgeDataList } from '@/types/badge';
 
 export default function BadgeGetListPage() {
   const [remitAnchorEl, setRemitAnchorEl] = useState<HTMLElement | null>(null);
+  const [badgeNameList, setBadgeNameList] = useState<IBadgeDataList[]>([]);
+  const [badgeNameSelect, setBadgeNameSelect] = useState<string[]>([]);
+
   const isOpen = Boolean(remitAnchorEl);
   const handleRemitClick: MouseEventHandler<HTMLButtonElement> = (event) => {
     setRemitAnchorEl(event.currentTarget);
@@ -69,13 +39,31 @@ export default function BadgeGetListPage() {
     setRemitAnchorEl(null);
   };
 
+  const handleBadgeNameChange = (
+    event: SelectChangeEvent<typeof badgeNameSelect>
+  ) => {
+    const { value } = event.target;
+
+    setBadgeNameSelect(typeof value === 'string' ? value.split(',') : value);
+  };
+
+  useEffect(() => {
+    const getBadgeRecords = async () => {
+      const res = await fetch('/backstage/badges/names');
+      const data = await res.json();
+      setBadgeNameList(data);
+    };
+
+    getBadgeRecords();
+  }, []);
+
   return (
     <Container maxWidth="xl" sx={{ my: '1.5rem' }}>
       <Box sx={{ my: '2.5rem' }}>
         <Grid2 container spacing={4} sx={{ mb: '1rem' }}>
           <Grid2 size={{ xs: 12, lg: 6, xl: 6 }}>
             <InputLabel
-              htmlFor="badge-category-search"
+              id="badge-get-time"
               sx={{ flexGrow: '1', color: 'black' }}
             >
               獲取時間
@@ -83,8 +71,11 @@ export default function BadgeGetListPage() {
             <Stack direction="row">
               <Select
                 displayEmpty
-                id="filter-badge"
+                labelId="badge-get-time"
+                id="badge-get-time"
+                name="badge-get-time"
                 size="small"
+                defaultValue=""
                 fullWidth
                 sx={{ borderTopRightRadius: 0, borderBottomRightRadius: 0 }}
               >
@@ -107,22 +98,56 @@ export default function BadgeGetListPage() {
           </Grid2>
         </Grid2>
         <Grid2 container spacing={5}>
-          <Grid2 size={2}>
+          <Grid2 size={3}>
             <Box sx={{ alignSelf: 'end' }}>
               <InputLabel
-                htmlFor="badge-category-search"
-                sx={{ flexGrow: '1', color: 'black' }}
+                id="badge-name-select"
+                sx={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  flexGrow: '1',
+                  color: 'black',
+                }}
               >
-                徽章
+                徽章名稱選擇
+                {badgeNameSelect.length > 0 && (
+                  <Box
+                    component="span"
+                    sx={{ fontSize: '12px', color: 'gray' }}
+                  >
+                    已選
+                    {badgeNameSelect.length}項
+                  </Box>
+                )}
               </InputLabel>
               <Select
-                displayEmpty
-                id="filter-badge"
+                labelId="badge-name-select"
+                id="badge-name-select"
+                name="badgeNameSelect"
                 size="small"
-                value="全部"
+                displayEmpty
                 fullWidth
+                multiple
+                onChange={handleBadgeNameChange}
+                value={badgeNameSelect}
+                renderValue={(selected) => {
+                  if (selected.length === 0) {
+                    return <em style={{ color: 'gray' }}>請選擇...</em>;
+                  }
+
+                  return selected.join(', ');
+                }}
               >
-                <MenuItem value="全部">全部</MenuItem>
+                {badgeNameList.flatMap((badge) => {
+                  return badge.values.map((value) => {
+                    return (
+                      <MenuItem key={`badge-name-${value}`} value={value}>
+                        <Checkbox checked={badgeNameSelect.includes(value)} />
+                        <ListItemText primary={value} />
+                      </MenuItem>
+                    );
+                  });
+                })}
               </Select>
             </Box>
           </Grid2>

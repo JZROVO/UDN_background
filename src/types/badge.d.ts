@@ -13,4 +13,9 @@ export interface IBadgeCategory {
   endTime: string;
 }
 
+export interface IBadgeDataList {
+  label: string;
+  values: string[];
+}
+
 export type BadgeOrCategory = IBadge | IBadgeCategory | null;
