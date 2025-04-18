@@ -227,14 +227,14 @@ export default function BadgeGetListPage() {
             </TableRow>
           </TableHead>
           <TableBody>
-            {fakeData.map((item, index) => (
+            {/* {fakeData.map((item, index) => (
               <TableRow key={index}>
                 <TableCell>{item.badge}</TableCell>
                 <TableCell>{item.account}</TableCell>
                 <TableCell>{item.state}</TableCell>
                 <TableCell>{item.getTime}</TableCell>
               </TableRow>
-            ))}
+            ))} */}
           </TableBody>
         </Table>
       </TableContainer>
