@@ -13,9 +13,20 @@ export interface IBadgeCategory {
   endTime: string;
 }
 
-export interface IBadgeDataList {
+export interface IApiBadgeDataList {
   label: string;
   values: string[];
+}
+
+export interface IApiBadgeRecord {
+  vipId: string;
+  badgeName: string;
+  badgeProgress: number;
+  badgeProgressTotal: number;
+  badgeRecordCreatedDate: string;
+  badgeRecordModifiedDate: string;
+  badgeStatus: number;
+  badgeAwardedDate: string;
 }
 
 export type BadgeOrCategory = IBadge | IBadgeCategory | null;
