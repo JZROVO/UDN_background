@@ -1,29 +1,28 @@
 'use client';
-import { useState, useEffect, ChangeEvent, Profiler } from 'react';
 import {
-  Container,
+  useState,
+  useEffect,
+  ChangeEvent,
+  CSSProperties,
+  MouseEvent,
+} from 'react';
+
+import {
   Checkbox,
   Box,
   Grid2,
   InputLabel,
-  Stack,
   Select,
   MenuItem,
   Button,
-  TableContainer,
-  Table,
-  TableHead,
-  TableRow,
-  TableCell,
-  TableBody,
   Typography,
-  Paper,
   ListItemText,
   FormControl,
   FormLabel,
   RadioGroup,
   FormControlLabel,
   Radio,
+  Menu,
 } from '@mui/material';
 
 import { SelectChangeEvent } from '@mui/material/Select';
@@ -33,8 +32,16 @@ import { LocalizationProvider, DatePicker } from '@mui/x-date-pickers';
 import { DemoContainer } from '@mui/x-date-pickers/internals/demo';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 
+import { FixedSizeList } from 'react-window';
+import AutoSizer from 'react-virtualized-auto-sizer';
+
+import { utils, writeFileXLSX } from 'xlsx';
+
+import _lodash from 'lodash';
+
 import { IApiBadgeDataList, IApiBadgeRecord } from '@/types/badge';
 import dayjs, { Dayjs } from 'dayjs';
+import { PickerValue } from '@mui/x-date-pickers/internals';
 
 export default function BadgeGetListPage() {
   const [badgeNameList, setBadgeNameList] = useState<IApiBadgeDataList[]>([]);
@@ -48,12 +55,11 @@ export default function BadgeGetListPage() {
     setBadgeNameSelect(typeof value === 'string' ? value.split(',') : value);
   };
 
-  // 時間處理
-  const [startDate, setStartDate] = useState<Dayjs | undefined>();
-  const [endDate, setEndDate] = useState<Dayjs | undefined>();
-  const [dateRange, setDateRange] = useState<Dayjs | undefined>();
-  const handleDateChange = (state: string, selectDate: Dayjs | undefined) => {
-    console.log(selectDate);
+  // Start and End Date State Handling
+  const [startDate, setStartDate] = useState<Dayjs | null>(null);
+  const [endDate, setEndDate] = useState<Dayjs | null>(null);
+  const [dateRange, setDateRange] = useState<Dayjs | null>(null);
+  const handleDateChange = (state: string, selectDate: PickerValue) => {
     if (state === 'start') {
       setStartDate(selectDate);
     } else if (state === 'end') {
@@ -61,8 +67,17 @@ export default function BadgeGetListPage() {
     }
   };
 
+  // Limit end date to this date or three months after start date
   useEffect(() => {
-    setDateRange(dayjs(startDate).add(3, 'month'));
+    const threeMonthsDay = dayjs(startDate).add(3, 'month');
+    const thisDay = dayjs();
+    if (threeMonthsDay >= thisDay) {
+      setDateRange(thisDay);
+    } else {
+      setDateRange(threeMonthsDay);
+    }
+
+    setEndDate(null);
   }, [startDate]);
 
   // Get Radio Controller
@@ -72,19 +87,48 @@ export default function BadgeGetListPage() {
   };
 
   // Get Badge Records Data List
-  const [userDataList, getUserDataList] = useState<IApiBadgeRecord[]>([]);
+  const [userDataList, setUserDataList] = useState<IApiBadgeRecord[]>([]);
+
   const getBadgeRecords = async () => {
     const startDateYYYYMMDDFormat = dayjs(startDate).format('YYYY-MM-DD');
     const endDateYYYYMMDDFormat = dayjs(endDate).format('YYYY-MM-DD');
     const badgeNameString = badgeNameSelect
       .map((name) => `badgename=${name}`)
       .join('&');
-
     const res = await fetch(
       `/api/proxy/badges/records?startdate=${startDateYYYYMMDDFormat}&enddate=${endDateYYYYMMDDFormat}&${badgeNameString}&badgestatus=${badgeStatusRadio}`
     );
     const data = await res.json();
-    getUserDataList(data.records);
+    if (data.hasOwnProperty('records')) {
+      setUserDataList(data.records);
+    }
+  };
+
+  // Export Data handle
+  const [exportDataEl, setExportDataEl] = useState<null | HTMLElement>(null);
+  const isExportDataOpen = Boolean(exportDataEl);
+  const handleExportDataClick = (event: MouseEvent<HTMLButtonElement>) => {
+    setExportDataEl(event.currentTarget);
+  };
+  const handleExportDataClose = () => {
+    setExportDataEl(null);
+  };
+
+  const handleExportXLSX = () => {
+    const exportData = userDataList.map((item) => {
+      return _lodash.pick(item, [
+        'vipId',
+        'badgeName',
+        'badgeStatus',
+        'badgeAwardedDate',
+      ]);
+    });
+
+    const ws = utils.json_to_sheet(exportData);
+    const wb = utils.book_new();
+    utils.book_append_sheet(wb, ws, 'Data');
+    writeFileXLSX(wb, `${dayjs()}-BadgeGetList.xlsx`);
+    handleExportDataClose();
   };
 
   useEffect(() => {
@@ -97,109 +141,153 @@ export default function BadgeGetListPage() {
     getBadgeRecords();
   }, []);
 
+  const Row = ({
+    index,
+    style,
+    data,
+  }: {
+    index: number;
+    style: CSSProperties;
+    data: IApiBadgeRecord[];
+  }) => {
+    const currentData = data[index];
+    const isOdd = index % 2 === 0;
+
+    return (
+      <Grid2
+        container
+        sx={{ backgroundColor: isOdd ? 'rgba(0, 0, 0, 0.04)' : '' }}
+        style={style}
+      >
+        <Grid2 size={3}>
+          <Typography
+            component="h5"
+            sx={{ padding: '1rem', fontWeight: 'medium' }}
+          >
+            {currentData.vipId}
+          </Typography>
+        </Grid2>
+        <Grid2 size={3}>
+          <Typography
+            component="h5"
+            sx={{ padding: '1rem', fontWeight: 'medium' }}
+          >
+            {currentData.badgeName}
+          </Typography>
+        </Grid2>
+        <Grid2 size={3}>
+          <Typography
+            component="h5"
+            sx={{ padding: '1rem', fontWeight: 'medium' }}
+          >
+            {currentData.badgeStatus}
+          </Typography>
+        </Grid2>
+        <Grid2 size={3}>
+          <Typography
+            component="h5"
+            sx={{ padding: '1rem', fontWeight: 'medium' }}
+          >
+            {currentData.badgeAwardedDate}
+          </Typography>
+        </Grid2>
+      </Grid2>
+    );
+  };
+
   return (
-    <Container maxWidth="xl" sx={{ my: '1.5rem' }}>
-      <Box sx={{ my: '2.5rem' }}>
-        <Grid2 container spacing={4} sx={{ mb: '1rem' }}>
-          <Grid2 size={{ xs: 12, lg: 6, xl: 6 }}>
-            <Stack direction="row">
-              <Grid2 size={{ xl: 6 }}>
-                <InputLabel
-                  id="badge-get-time"
-                  sx={{ flexGrow: '1', color: 'black' }}
-                >
-                  開始時間
-                </InputLabel>
-                <LocalizationProvider dateAdapter={AdapterDayjs}>
-                  <DemoContainer components={['DatePicker']}>
-                    <DatePicker
-                      maxDate={dayjs()}
-                      slotProps={{ textField: { size: 'small' } }}
-                      onChange={(e) => handleDateChange('start', e)}
-                    />
-                  </DemoContainer>
-                </LocalizationProvider>
-              </Grid2>
-              <Grid2 size={{ xl: 6 }}>
-                <InputLabel
-                  id="badge-get-time"
-                  sx={{ flexGrow: '1', color: 'black' }}
-                >
-                  結束時間
-                </InputLabel>
-                <LocalizationProvider dateAdapter={AdapterDayjs}>
-                  <DemoContainer components={['DatePicker']}>
-                    <DatePicker
-                      disabled={!startDate}
-                      maxDate={dateRange}
-                      minDate={startDate}
-                      slotProps={{ textField: { size: 'small' } }}
-                      onChange={(e) => handleDateChange('end', e)}
-                    />
-                  </DemoContainer>
-                </LocalizationProvider>
-              </Grid2>
-            </Stack>
+    <Box sx={{ px: '1.5rem', width: '100%' }}>
+      <Box sx={{ py: '1.5rem' }}>
+        <Grid2 container spacing={2} sx={{ mb: '1rem' }}>
+          <LocalizationProvider dateAdapter={AdapterDayjs}>
+            <Grid2 size={{ xl: 2, lg: 4, xs: 12 }}>
+              <InputLabel
+                id="badge-get-time"
+                sx={{ flexGrow: '1', color: 'black' }}
+              >
+                開始時間
+              </InputLabel>
+              <DemoContainer components={['DatePicker']}>
+                <DatePicker
+                  maxDate={dayjs()}
+                  slotProps={{ textField: { size: 'small' } }}
+                  onChange={(e) => handleDateChange('start', e)}
+                  value={startDate}
+                />
+              </DemoContainer>
+            </Grid2>
+            <Grid2 size={{ xl: 2, lg: 4, xs: 12 }}>
+              <InputLabel
+                id="badge-get-time"
+                sx={{ flexGrow: '1', color: 'black' }}
+              >
+                結束時間
+              </InputLabel>
+              <DemoContainer components={['DatePicker']}>
+                <DatePicker
+                  disabled={!startDate}
+                  maxDate={dateRange ?? undefined}
+                  minDate={startDate ?? undefined}
+                  slotProps={{ textField: { size: 'small' } }}
+                  onChange={(e) => handleDateChange('end', e)}
+                  value={endDate}
+                />
+              </DemoContainer>
+            </Grid2>
+          </LocalizationProvider>
+          <Grid2 size={{ xl: 2, lg: 4, xs: 12 }}>
+            <InputLabel
+              id="badge-name-select"
+              sx={{
+                display: 'flex',
+                justifyContent: 'space-between',
+                flexGrow: '1',
+                color: 'black',
+              }}
+            >
+              徽章選擇
+              {badgeNameSelect.length > 0 && (
+                <Box component="span" sx={{ fontSize: '12px', color: 'gray' }}>
+                  已選
+                  {badgeNameSelect.length}項
+                </Box>
+              )}
+            </InputLabel>
+            <Select
+              labelId="badge-name-select"
+              id="badge-name-select"
+              name="badgeNameSelect"
+              size="small"
+              displayEmpty
+              fullWidth
+              multiple
+              onChange={handleBadgeNameChange}
+              value={badgeNameSelect}
+              renderValue={(selected) => {
+                if (selected.length === 0) {
+                  return <em style={{ color: 'gray' }}>請選擇...</em>;
+                }
+
+                return selected.join(', ');
+              }}
+              sx={{ mt: '0.5rem' }}
+            >
+              {badgeNameList.flatMap((badge) => {
+                return badge.values.map((value) => {
+                  return (
+                    <MenuItem key={`badge-name-${value}`} value={value}>
+                      <Checkbox checked={badgeNameSelect.includes(value)} />
+                      <ListItemText primary={value} />
+                    </MenuItem>
+                  );
+                });
+              })}
+            </Select>
           </Grid2>
         </Grid2>
         <Grid2 container spacing={2}>
-          <Grid2 size={3}>
-            <Box sx={{ alignSelf: 'end' }}>
-              <InputLabel
-                id="badge-name-select"
-                sx={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  flexGrow: '1',
-                  color: 'black',
-                }}
-              >
-                徽章選擇
-                {badgeNameSelect.length > 0 && (
-                  <Box
-                    component="span"
-                    sx={{ fontSize: '12px', color: 'gray' }}
-                  >
-                    已選
-                    {badgeNameSelect.length}項
-                  </Box>
-                )}
-              </InputLabel>
-              <Select
-                labelId="badge-name-select"
-                id="badge-name-select"
-                name="badgeNameSelect"
-                size="small"
-                displayEmpty
-                fullWidth
-                multiple
-                onChange={handleBadgeNameChange}
-                value={badgeNameSelect}
-                renderValue={(selected) => {
-                  if (selected.length === 0) {
-                    return <em style={{ color: 'gray' }}>請選擇...</em>;
-                  }
-
-                  return selected.join(', ');
-                }}
-              >
-                <Profiler id="badge" onRender={(e) => console.log(e)}>
-                  {badgeNameList.flatMap((badge) => {
-                    return badge.values.map((value) => {
-                      return (
-                        <MenuItem key={`badge-name-${value}`} value={value}>
-                          <Checkbox checked={badgeNameSelect.includes(value)} />
-                          <ListItemText primary={value} />
-                        </MenuItem>
-                      );
-                    });
-                  })}
-                </Profiler>
-              </Select>
-            </Box>
-          </Grid2>
-          <Grid2 size={4}>
-            <Box sx={{ alignSelf: 'end' }}>
+          <Grid2 size={2}>
+            <Box>
               <FormControl>
                 <FormLabel id="badgeStatus" sx={{ color: 'text.primary' }}>
                   取得狀態
@@ -229,7 +317,51 @@ export default function BadgeGetListPage() {
               </FormControl>
             </Box>
           </Grid2>
-          {/* <Grid2 size={6}>
+          <Grid2
+            size={2}
+            sx={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+            }}
+          >
+            <Button
+              variant="contained"
+              size="large"
+              onClick={getBadgeRecords}
+              disabled={!endDate}
+            >
+              查詢
+            </Button>
+            <Button
+              variant="contained"
+              size="large"
+              onClick={handleExportDataClick}
+              disabled={!userDataList.length}
+            >
+              匯出
+            </Button>
+            <Menu
+              id="basic-menu"
+              anchorEl={exportDataEl}
+              open={isExportDataOpen}
+              onClose={handleExportDataClose}
+              MenuListProps={{
+                'aria-labelledby': 'basic-button',
+              }}
+            >
+              <MenuItem onClick={handleExportXLSX}>Excel</MenuItem>
+              <MenuItem onClick={handleExportDataClose} disabled>
+                CSV
+              </MenuItem>
+              <MenuItem onClick={handleExportDataClose} disabled>
+                PDF
+              </MenuItem>
+            </Menu>
+          </Grid2>
+        </Grid2>
+        {/* <Grid2 container spacing={2}>
+          <Grid2 size={6}>
             <InputLabel
               htmlFor="badge-category-search"
               sx={{ flexGrow: '1', color: 'black' }}
@@ -269,72 +401,77 @@ export default function BadgeGetListPage() {
                   尋找
                 </Button>
               </Stack>
-              <Button
-                type="button"
-                variant="contained"
-                onClick={handleRemitClick}
-              >
-                匯出
-              </Button>
-              <Menu
-                id="basic-menu"
-                anchorEl={remitAnchorEl}
-                open={isOpen}
-                onClose={handleRemitClose}
-                MenuListProps={{
-                  'aria-labelledby': 'basic-button',
-                }}
-              >
-                <MenuItem onClick={handleRemitClose}>Excel</MenuItem>
-                <MenuItem onClick={handleRemitClose}>CSV</MenuItem>
-                <MenuItem onClick={handleRemitClose}>PDF</MenuItem>
-              </Menu>
             </Stack>
-          </Grid2> */}
-          <Button
-            variant="contained"
-            size="large"
-            sx={{ alignSelf: 'center' }}
-            onClick={getBadgeRecords}
-          >
-            查詢
-          </Button>
-        </Grid2>
+          </Grid2>
+        </Grid2> */}
       </Box>
 
-      <TableContainer component={Paper}>
-        <Table sx={{ minWidth: 500 }} aria-label="simple table">
-          <TableHead>
-            <TableRow>
-              <TableCell>徽章</TableCell>
-              <TableCell>帳號</TableCell>
-              <TableCell>狀態</TableCell>
-              <TableCell>獲得時間</TableCell>
-            </TableRow>
-          </TableHead>
-          <TableBody>
-            {userDataList.length > 0 &&
-              userDataList.map((data) => {
-                return (
-                  <TableRow key={`${data.vipId}-${data.badgeName}`}>
-                    <TableCell>{data.badgeName}</TableCell>
-                    <TableCell>{data.vipId}</TableCell>
-                    <TableCell>{data.badgeStatus}</TableCell>
-                    <TableCell>
-                      {data.badgeAwardedDate &&
-                        dayjs(data.badgeAwardedDate).format('YYYY-MM-DD')}
-                    </TableCell>
-                  </TableRow>
-                );
-              })}
-          </TableBody>
-        </Table>
-        {userDataList.length === 0 && (
-          <Typography component="h5" align="center" sx={{ padding: '16px 0' }}>
-            尚未查詢資料...
-          </Typography>
-        )}
-      </TableContainer>
-    </Container>
+      <Box
+        sx={{
+          display: 'flex',
+          flexDirection: 'column',
+          boxShadow: '0px 0px 1px 1px gray',
+          borderRadius: '3px',
+        }}
+        style={{ height: userDataList.length ? 'calc(100dvh - 329px)' : '' }}
+      >
+        <Grid2
+          container
+          sx={{
+            textAlign: 'center',
+            backgroundColor: '#20242a',
+            color: '#fff',
+          }}
+        >
+          <Grid2 size={3}>
+            <Typography
+              component="h5"
+              sx={{ padding: '1rem', fontWeight: 'medium' }}
+            >
+              會員帳號
+            </Typography>
+          </Grid2>
+          <Grid2 size={3}>
+            <Typography
+              component="h5"
+              sx={{ padding: '1rem', fontWeight: 'medium' }}
+            >
+              徽章名稱
+            </Typography>
+          </Grid2>
+          <Grid2 size={3}>
+            <Typography
+              component="h5"
+              sx={{ padding: '1rem', fontWeight: 'medium' }}
+            >
+              獲得狀態
+            </Typography>
+          </Grid2>
+          <Grid2 size={3}>
+            <Typography
+              component="h5"
+              sx={{ padding: '1rem', fontWeight: 'medium' }}
+            >
+              獲得時間
+            </Typography>
+          </Grid2>
+        </Grid2>
+        <Box sx={{ flexGrow: '1', textAlign: 'center' }}>
+          <AutoSizer>
+            {({ height, width }) => (
+              <FixedSizeList
+                height={height}
+                width={width}
+                itemCount={userDataList.length}
+                itemData={userDataList}
+                itemSize={55}
+              >
+                {Row}
+              </FixedSizeList>
+            )}
+          </AutoSizer>
+        </Box>
+      </Box>
+    </Box>
   );
 }
