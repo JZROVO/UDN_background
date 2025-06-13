@@ -23,6 +23,7 @@ import {
   FormControlLabel,
   Radio,
   Menu,
+  TextField,
 } from '@mui/material';
 
 import { SelectChangeEvent } from '@mui/material/Select';
@@ -86,17 +87,27 @@ export default function BadgeGetListPage() {
     setBadgeStatusRadio(e.target.value);
   };
 
+  const [searchVipId, setSearchVipId] = useState<string>('');
+  const handleVipId = (e: ChangeEvent<HTMLInputElement>) => {
+    const { value } = e.target;
+    setSearchVipId(value);
+  };
+
   // Get Badge Records Data List
   const [userDataList, setUserDataList] = useState<IApiBadgeRecord[]>([]);
 
   const getBadgeRecords = async () => {
-    const startDateYYYYMMDDFormat = dayjs(startDate).format('YYYY-MM-DD');
-    const endDateYYYYMMDDFormat = dayjs(endDate).format('YYYY-MM-DD');
+    const startDateYYYYMMDDFormat = startDate
+      ? dayjs(startDate).format('YYYY-MM-DD')
+      : '';
+    const endDateYYYYMMDDFormat = endDate
+      ? dayjs(endDate).format('YYYY-MM-DD')
+      : '';
     const badgeNameString = badgeNameSelect
       .map((name) => `badgename=${name}`)
       .join('&');
     const res = await fetch(
-      `/api/proxy/badges/records?startdate=${startDateYYYYMMDDFormat}&enddate=${endDateYYYYMMDDFormat}&${badgeNameString}&badgestatus=${badgeStatusRadio}`
+      `/backstage/badges/records${searchVipId && `/${searchVipId}`}?startdate=${startDateYYYYMMDDFormat}&enddate=${endDateYYYYMMDDFormat}&${badgeNameString}&badgestatus=${badgeStatusRadio}`
     );
     const data = await res.json();
     if (data.hasOwnProperty('records')) {
@@ -141,7 +152,7 @@ export default function BadgeGetListPage() {
     getBadgeRecords();
   }, []);
 
-  const Row = ({
+  const virtualRow = ({
     index,
     style,
     data,
@@ -284,9 +295,7 @@ export default function BadgeGetListPage() {
               })}
             </Select>
           </Grid2>
-        </Grid2>
-        <Grid2 container spacing={2}>
-          <Grid2 size={2}>
+          <Grid2 size={2.8}>
             <Box>
               <FormControl>
                 <FormLabel id="badgeStatus" sx={{ color: 'text.primary' }}>
@@ -297,6 +306,7 @@ export default function BadgeGetListPage() {
                   name="badgeStatusRadio"
                   defaultValue=""
                   onChange={handleBadgeStatus}
+                  sx={{ marginTop: '6px' }}
                 >
                   <FormControlLabel
                     value=""
@@ -317,6 +327,27 @@ export default function BadgeGetListPage() {
               </FormControl>
             </Box>
           </Grid2>
+        </Grid2>
+        <Grid2 container spacing={2} sx={{ height: '100%', alignItems: 'end' }}>
+          <Grid2 size={2}>
+            <InputLabel
+              htmlFor="badge-category-search"
+              sx={{ flexGrow: '1', color: 'black' }}
+            >
+              搜尋
+            </InputLabel>
+            <TextField
+              id="search-badge"
+              size="small"
+              sx={{
+                width: '100%',
+                '.MuiOutlinedInput-root': {},
+              }}
+              onChange={handleVipId}
+              defaultValue={searchVipId}
+              placeholder="查詢指定使用者"
+            />
+          </Grid2>
           <Grid2
             size={2}
             sx={{
@@ -329,7 +360,7 @@ export default function BadgeGetListPage() {
               variant="contained"
               size="large"
               onClick={getBadgeRecords}
-              disabled={!endDate}
+              disabled={!(endDate || searchVipId)}
             >
               查詢
             </Button>
@@ -466,7 +497,7 @@ export default function BadgeGetListPage() {
                 itemData={userDataList}
                 itemSize={55}
               >
-                {Row}
+                {virtualRow}
               </FixedSizeList>
             )}
           </AutoSizer>

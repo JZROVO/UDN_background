@@ -4,9 +4,9 @@ const nextConfig = {
     return [
       {
         source: '/backstage/:path*',
-        destination: 'http://10.140.0.108:8120/:path*',
+        destination: `${process.env.NEXT_PUBLIC_API_BASE_URL}/:path*`,
       },
-    ]
+    ];
   },
 };
 
