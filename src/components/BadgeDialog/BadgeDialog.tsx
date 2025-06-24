@@ -16,7 +16,7 @@ import {
 } from '@mui/material';
 import BadgeImgUpload from '@/components/BadgeImgUpload';
 
-import { IBadge } from '@/types/interface';
+import { IBadge } from '@/types/badge';
 import styles from './BadgeDialog.module.scss';
 
 export default function BadgeDialog({
