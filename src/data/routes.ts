@@ -85,6 +85,14 @@ export default [
     label: '報表分析',
     path: '/report',
     icon: AnalyticsIcon,
-    sideBarShow: false,
+    sideBarShow: true,
+    children: [
+      {
+        id: 'edm',
+        label: 'EDM',
+        path: '/report/edm',
+        sideBarShow: true,
+      },
+    ],
   },
 ] as IRoutes[];
