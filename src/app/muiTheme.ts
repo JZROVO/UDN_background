@@ -42,6 +42,9 @@ const muiTheme = createTheme({
       `,
     },
   },
+
+  // 允許使用 CSS 變數
+  cssVariables: true,
 });
 
 export default muiTheme;
