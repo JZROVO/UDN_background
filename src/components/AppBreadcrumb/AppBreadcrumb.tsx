@@ -23,10 +23,10 @@ export default function AppBreadcrumb() {
     pathname.includes(route.path)
   );
 
-  const userSignOut = async () => {
+  const handleSignOut = async () => {
     try {
-      document.cookie = `BadgeToken=`;
       await auth.signOut();
+      document.cookie = `BadgeToken=; Max-Age=0; path=/`;
       router.push('/');
     } catch (error) {
       console.error(error);
@@ -66,7 +66,7 @@ export default function AppBreadcrumb() {
       <Box sx={{ mr: { md: '1rem' }, '&:hover': { color: 'primary.main' } }}>
         <Tooltip title="登出">
           <IconButton
-            onClick={userSignOut}
+            onClick={handleSignOut}
             sx={{ mr: '1rem', '&:hover': { color: 'primary.main' } }}
           >
             <LogoutIcon />
