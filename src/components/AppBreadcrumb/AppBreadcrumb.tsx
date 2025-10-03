@@ -9,7 +9,6 @@ import routes from '@/data/routes';
 
 export default function AppBreadcrumb() {
   const pathname = usePathname();
-
   const mainRoute = routes.find((route) => pathname.includes(route.path));
   const childRoute = mainRoute?.children?.find((route) =>
     pathname.includes(route.path)
@@ -35,7 +34,7 @@ export default function AppBreadcrumb() {
         sx={{ display: 'flex', fontSize: '1.125rem', fontWeight: '500' }}
       >
         {childRoute ? (
-          <AppBreadcrumbItem href={mainRoute?.path}>
+          <AppBreadcrumbItem isHasChildren={true}>
             {mainRoute?.label}
           </AppBreadcrumbItem>
         ) : (
