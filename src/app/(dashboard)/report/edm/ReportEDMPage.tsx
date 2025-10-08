@@ -25,18 +25,61 @@ interface EDM {
 }
 
 // 卡片型別
-interface EDMCardProps {
-  edmName: string;
-  foundEDM: EDM | undefined;
+interface EDMCardProps extends Partial<EDMWhite> {
+  foundEDM?: EDM;
   isProcessing: boolean;
 }
 
+interface EDMWhite {
+  edmLabel: string;
+  edmCode: string;
+}
+
 // 白名單比對
-const edmWhiteList = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
+const edmWhiteList: EDMWhite[] = [
+  {
+    edmLabel: '年訂戶跨部信',
+    edmCode: 'A',
+  },
+  {
+    edmLabel: '年訂戶轉會員信',
+    edmCode: 'B',
+  },
+  {
+    edmLabel: '年訂戶簡訊',
+    edmCode: 'C',
+  },
+  {
+    edmLabel: '其他訂戶跨部信',
+    edmCode: 'D',
+  },
+  {
+    edmLabel: '其他訂戶轉會員信',
+    edmCode: 'E',
+  },
+  {
+    edmLabel: '其他訂戶簡訊',
+    edmCode: 'F',
+  },
+  {
+    edmLabel: '會員信',
+    edmCode: 'G',
+  },
+  {
+    edmLabel: '會員簡訊',
+    edmCode: 'H',
+  },
+];
+
 const BASE_API_URL = 'http://10.140.0.108:8121';
 
 // 卡片元件
-const EDMCard = ({ edmName, foundEDM, isProcessing }: EDMCardProps) => {
+const EDMCard = ({
+  edmLabel,
+  edmCode,
+  foundEDM,
+  isProcessing,
+}: EDMCardProps) => {
   return (
     <Grid size={{ xs: 12, md: 6, lg: 4, xl: 3 }}>
       <Card
@@ -52,18 +95,31 @@ const EDMCard = ({ edmName, foundEDM, isProcessing }: EDMCardProps) => {
           },
         }}
       >
-        <CardContent>
+        <CardContent
+          sx={{
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'space-between',
+            height: '100%',
+          }}
+        >
           <Stack
             direction="row"
             sx={{
               justifyContent: 'space-between',
               alignItems: 'center',
+              gap: '1rem',
               marginBottom: '1.5rem',
             }}
           >
-            <Typography variant="h5" component="div">
-              {edmName}名單
-            </Typography>
+            <Box>
+              <Typography variant="h6" component="h5">
+                {edmLabel}
+              </Typography>
+              <Typography variant="subtitle1" color="textSecondary">
+                {edmCode}名單
+              </Typography>
+            </Box>
             <Chip
               icon={foundEDM ? <CheckIcon /> : <AccessTimeIcon />}
               label={foundEDM ? '已完成' : '待處理'}
@@ -79,7 +135,6 @@ const EDMCard = ({ edmName, foundEDM, isProcessing }: EDMCardProps) => {
 
           {foundEDM ? (
             <Button
-              download
               href={`${BASE_API_URL}/bq/download?fileName=${foundEDM.fileName}&reportName=${foundEDM.reportName}`}
               variant="contained"
               color="success"
@@ -117,6 +172,9 @@ export default function ReportEDMPage() {
   const [edmList, setEdmList] = useState<EDM[]>([]);
   const [isEDMProcess, setIsEDMProcess] = useState<boolean>(false);
 
+  /**
+   * * SSE request A ~ H EDM 名單
+   */
   function getEDMList() {
     setIsEDMProcess(true);
     setEdmList([]);
@@ -159,14 +217,14 @@ export default function ReportEDMPage() {
           <Grid container spacing={2} sx={{ mb: '1rem' }}>
             {edmWhiteList.map((edm) => {
               const foundEDM = edmList.find((item) =>
-                item.reportName.startsWith(edm)
+                item.reportName.startsWith(edm.edmCode)
               );
               return (
                 <EDMCard
-                  key={edm}
-                  edmName={edm}
-                  foundEDM={foundEDM}
+                  key={edm.edmCode}
                   isProcessing={isEDMProcess}
+                  foundEDM={foundEDM}
+                  {...edm}
                 ></EDMCard>
               );
             })}
