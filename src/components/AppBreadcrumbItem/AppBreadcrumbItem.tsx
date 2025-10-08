@@ -1,31 +1,14 @@
 import { ReactNode } from 'react';
-import Link from 'next/link';
-import { Box, Typography } from '@mui/material';
+import { Typography } from '@mui/material';
 
 function AppBreadcrumbItem({
   children,
-  href,
-}: Readonly<{ children: ReactNode; href?: string }>) {
-  if (href) {
-    return (
-      <Link href={href}>
-        <Box
-          component="span"
-          sx={{
-            '&:hover': {
-              textDecoration: 'underline',
-            },
-          }}
-        >
-          {children}
-        </Box>
-      </Link>
-    );
-  }
+  isHasChildren,
+}: Readonly<{ children: ReactNode; isHasChildren?: boolean }>) {
   return (
     <Typography
       sx={{
-        color: 'text.primary',
+        color: isHasChildren ? 'gray' : 'text.primary',
         fontSize: '1.125rem',
         fontWeight: '500',
       }}

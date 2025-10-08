@@ -1,3 +1,31 @@
+## 0.3.1 ( 2025-10-08 )
+
+### feat
+
+- 新增 EDM A ~ H 的對應中文
+- 新增 Not found 頁面
+- 新增資料及登出功能至 Sidebar 上
+- 移除 AppBreadcrumb 主要分類上的連結
+- 移除在 Breadcrumb 登出功能
+- 儲存使用者資料至 localStorage
+- 移除不必要的 Metadata 資訊
+
+### fix
+
+- 修正登出未正確清除 cookie
+
+### style
+
+- 新增 Mobile 側邊欄，pad 以上隱藏
+
+### refactor
+
+- 移除 report 不必要的頁面檔案
+
+### chore
+
+- 修改 meta description 及新增 og 圖片
+
 ## 0.3.0 ( 2025-08-29 )
 
 ### feat

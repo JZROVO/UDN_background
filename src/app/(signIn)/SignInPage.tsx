@@ -18,6 +18,10 @@ function SignInPage() {
     try {
       const result = await signInWithPopup(auth, googleAuthProvider);
       const credential = await GoogleAuthProvider.credentialFromResult(result);
+      localStorage.setItem(
+        'UDN_userdata',
+        JSON.stringify(result.user.providerData[0])
+      );
       const idToken = credential?.idToken as string;
       const decodeToken = jwtDecode(idToken);
       document.cookie = `BadgeToken=${idToken}; expires=${new Date(decodeToken.exp! * 1000)}; path=/`;

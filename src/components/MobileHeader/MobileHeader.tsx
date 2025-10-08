@@ -27,8 +27,16 @@ function MobileHeader() {
           </Typography>
         </Toolbar>
       </AppBar>
-      <Drawer open={menuOpen} onClose={handleMenuClose}>
-        <Box sx={{ minWidth: 250 }}>
+      <Drawer
+        open={menuOpen}
+        onClose={handleMenuClose}
+        sx={{
+          display: {
+            md: 'none',
+          },
+        }}
+      >
+        <Box>
           <Sidebar onMobileClose={handleMenuClose} />
         </Box>
       </Drawer>
