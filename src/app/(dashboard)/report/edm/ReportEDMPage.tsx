@@ -71,7 +71,7 @@ const edmWhiteList: EDMWhite[] = [
   },
 ];
 
-const BASE_API_URL = 'http://10.140.0.108:8121';
+const BASE_API_URL = process.env.NEXT_PUBLIC_EDM_API_BASE_URL;
 
 // 卡片元件
 const EDMCard = ({
