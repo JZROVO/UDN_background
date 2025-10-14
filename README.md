@@ -45,6 +45,8 @@ NEXT_PUBLIC_projectId
 NEXT_PUBLIC_storageBucket
 NEXT_PUBLIC_messagingSenderId
 NEXT_PUBLIC_appId
+NEXT_PUBLIC_API_BASE_URL
+NEXT_PUBLIC_EDM_API_BASE_URL
 ```
 
 ## 🌏啟動後
