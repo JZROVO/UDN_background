@@ -5,8 +5,6 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-<<<<<<< HEAD
-=======
       args:
         NEXT_PUBLIC_APP_NAME: ${NEXT_PUBLIC_APP_NAME}
         NEXT_PUBLIC_APP_VERSION: ${NEXT_PUBLIC_APP_VERSION}
@@ -17,8 +15,8 @@ services:
         NEXT_PUBLIC_storageBucket: ${NEXT_PUBLIC_storageBucket}
         NEXT_PUBLIC_messagingSenderId: ${NEXT_PUBLIC_messagingSenderId}
         NEXT_PUBLIC_appId: ${NEXT_PUBLIC_appId}
+        NEXT_PUBLIC_EDM_API_BASE_URL: ${NEXT_PUBLIC_EDM_API_BASE_URL}
     pull_policy: build  
->>>>>>> f721fd7 (ci: 設定環境變數)
     ports:
       - '8117:3000'
     restart: always

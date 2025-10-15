@@ -27,6 +27,29 @@ COPY . .
 # Uncomment the following line in case you want to disable telemetry during the build.
 # ENV NEXT_TELEMETRY_DISABLED 1
 
+# 接收 compose 的 build.args，並在 build 階段提供給 Next.js
+ARG NEXT_PUBLIC_APP_NAME
+ARG NEXT_PUBLIC_APP_VERSION
+ARG NEXT_PUBLIC_API_BASE_URL
+ARG NEXT_PUBLIC_apiKey
+ARG NEXT_PUBLIC_authDomain
+ARG NEXT_PUBLIC_projectId
+ARG NEXT_PUBLIC_storageBucket
+ARG NEXT_PUBLIC_messagingSenderId
+ARG NEXT_PUBLIC_appId
+ARG NEXT_PUBLIC_EDM_API_BASE_URL
+
+ENV NEXT_PUBLIC_APP_NAME=$NEXT_PUBLIC_APP_NAME \
+    NEXT_PUBLIC_APP_VERSION=$NEXT_PUBLIC_APP_VERSION \
+    NEXT_PUBLIC_API_BASE_URL=$NEXT_PUBLIC_API_BASE_URL \
+    NEXT_PUBLIC_apiKey=$NEXT_PUBLIC_apiKey \
+    NEXT_PUBLIC_authDomain=$NEXT_PUBLIC_authDomain \
+    NEXT_PUBLIC_projectId=$NEXT_PUBLIC_projectId \
+    NEXT_PUBLIC_storageBucket=$NEXT_PUBLIC_storageBucket \
+    NEXT_PUBLIC_messagingSenderId=$NEXT_PUBLIC_messagingSenderId \
+    NEXT_PUBLIC_appId=$NEXT_PUBLIC_appId \
+    NEXT_PUBLIC_EDM_API_BASE_URL=$NEXT_PUBLIC_EDM_API_BASE_URL
+
 RUN npm run build
 
 # If using npm comment out above and use below instead
