@@ -2,11 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import dayjs, { Dayjs } from 'dayjs';
-import {
-  Box,
-  Grid2 as Grid,
-  Button,
-} from '@mui/material';
+import { Box, Button } from '@mui/material';
 
 import TableSwitch from './TableSwitch';
 import NotRepeatedTable from './NotRepeatedTable';
@@ -15,13 +11,12 @@ import SearchForm from './component/searchform';
 export default function SearchingReadingRecordPage() {
   // 使用者
   const [udnId, setUdnId] = useState('');
-  const [batchId, setBatchId] = useState('');
   const [identity, setIdentity] = useState('2');
   const [platform, setPlatform] = useState('2');
-  
+
   // 模式選擇
   const [simpleMode, setSimpleMode] = useState(false);
-  
+
   // 時間範圍
   const [starttime, setStartTime] = useState<Dayjs | null>(null);
   const [endtime, setEndTime] = useState<Dayjs | null>(null);
@@ -51,7 +46,9 @@ export default function SearchingReadingRecordPage() {
   const [articleIds, setArticleIds] = useState<string[]>([]);
 
   // 身分 / 平台
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const handleIdentityChange = (event: any) => setIdentity(event.target.value);
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const handlePlatformChange = (event: any) => setPlatform(event.target.value);
 
   // 查詢狀態
@@ -59,7 +56,7 @@ export default function SearchingReadingRecordPage() {
   const [mode, setMode] = useState<string | null>(null);
 
   // 上傳檔案
-  const [fileName, setFileName] = useState("");
+  const [fileName, setFileName] = useState('');
   const [vipListid, setVipListid] = useState(null);
   const [file, setFile] = useState<File | null>(null);
   const [fileuploading, setFileUploading] = useState(false);
@@ -74,7 +71,7 @@ export default function SearchingReadingRecordPage() {
 
   const handleUpload = async () => {
     if (!file) {
-      alert("請先選擇檔案");
+      alert('請先選擇檔案');
       return;
     }
 
@@ -82,18 +79,18 @@ export default function SearchingReadingRecordPage() {
 
     try {
       const formData = new FormData();
-      formData.append("file", file);
+      formData.append('file', file);
 
       const res = await fetch(
-        "http://10.140.0.108:8121/reports/uploadVipLists",
-        { method: "POST", body: formData }
+        'http://10.140.0.108:8121/reports/uploadVipLists',
+        { method: 'POST', body: formData }
       );
 
       const data = await res.json();
       setVipListid(data.vipLists);
       alert(`上傳成功：${data.vipLists}`);
     } catch (error) {
-      alert("上傳失敗");
+      alert('上傳失敗');
       console.error(error);
     } finally {
       setFileUploading(false);
@@ -101,7 +98,9 @@ export default function SearchingReadingRecordPage() {
   };
 
   // 文章類別
-  const quickSelectCategories = [121155, 121910, 121909,122862,121911,124443,121915,122364];
+  const quickSelectCategories = [
+    121155, 121910, 121909, 122862, 121911, 124443, 121915, 122364,
+  ];
   const [categories, setCategories] = useState<number[]>(quickSelectCategories);
   const [subCategories, setSubCategories] = useState<number[]>([]);
   const [quickSelectChecked, setQuickSelectChecked] = useState(true);
@@ -109,7 +108,6 @@ export default function SearchingReadingRecordPage() {
   // 清除資料
   const handleClear = () => {
     setUdnId('');
-    setBatchId('');
     setIdentity('');
     setPlatform('');
     setStartTime(null);
@@ -118,7 +116,7 @@ export default function SearchingReadingRecordPage() {
     setSubCategories([]);
     setArticleIds([]);
     setFile(null);
-    setFileName("");
+    setFileName('');
     setQuickSelectChecked(false);
   };
 
@@ -127,7 +125,7 @@ export default function SearchingReadingRecordPage() {
     const payload = simpleMode
       ? {
           vipIds: [],
-          vipIdLists: "",
+          vipIdLists: '',
           authType: 99,
           device: 1,
           readTimeStart: starttime?.toISOString(),
@@ -135,7 +133,7 @@ export default function SearchingReadingRecordPage() {
           cate01: [],
           cate02: [],
           articleIds: [],
-          queryMode: "DAILY_FIRST_SUBSCRIBERS"
+          queryMode: 'DAILY_FIRST_SUBSCRIBERS',
         }
       : {
           vipIds: udnId ? [udnId] : [],
@@ -147,7 +145,7 @@ export default function SearchingReadingRecordPage() {
           cate01: categories,
           cate02: subCategories,
           articleIds: articleIds.map(Number),
-          queryMode: "STANDARD"
+          queryMode: 'STANDARD',
         };
 
     console.log('送出的資料:', JSON.stringify(payload, null, 2));
@@ -156,10 +154,10 @@ export default function SearchingReadingRecordPage() {
 
     try {
       const res = await fetch(
-        "http://10.140.0.108:8121/reports/readRecordsStream/",
+        'http://10.140.0.108:8121/reports/readRecordsStream/',
         {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload),
         }
       );
@@ -168,7 +166,7 @@ export default function SearchingReadingRecordPage() {
       const jobId = data?.jobId;
 
       if (!jobId) {
-        alert("搜尋條件有誤，無法產生報表。");
+        alert('搜尋條件有誤，無法產生報表。');
         setLoading(false);
         return;
       }
@@ -181,7 +179,7 @@ export default function SearchingReadingRecordPage() {
       console.error(err);
     }
   };
-
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const [data, setData] = useState<any>({});
 
   const pollJobStatus = (jobId: string) => {
@@ -195,7 +193,7 @@ export default function SearchingReadingRecordPage() {
         );
         const result = await res.json();
 
-        if (result.status === "SUCCESS") {
+        if (result.status === 'SUCCESS') {
           const resultRes = await fetch(
             `http://10.113.254.66:8121/reports/readRecords/${jobId}/result`
           );
@@ -204,8 +202,8 @@ export default function SearchingReadingRecordPage() {
           setLoading(false);
           localStorage.removeItem('readingRecordJobId');
           localStorage.removeItem('readingRecordMode');
-        } else if (["FAILED", "NOT_FOUND"].includes(result.status)) {
-          alert("報表產生失敗");
+        } else if (['FAILED', 'NOT_FOUND'].includes(result.status)) {
+          alert('報表產生失敗');
           setLoading(false);
           localStorage.removeItem('readingRecordJobId');
           localStorage.removeItem('readingRecordMode');
@@ -214,7 +212,7 @@ export default function SearchingReadingRecordPage() {
           setTimeout(poll, intervalTime);
         }
       } catch (err) {
-        console.error("輪詢發生錯誤:", err);
+        console.error('輪詢發生錯誤:', err);
         intervalTime = Math.min(intervalTime * 2, maxInterval);
         setTimeout(poll, intervalTime);
       }
@@ -227,33 +225,53 @@ export default function SearchingReadingRecordPage() {
       <Box display="flex" justifyContent="flex-end" px={4} pt={2}>
         <Button
           variant="outlined"
-          onClick={() => setSimpleMode(prev => !prev)}
+          onClick={() => setSimpleMode((prev) => !prev)}
         >
-          {simpleMode ? "切換回標準模式" : "切換成簡易模式"}
+          {simpleMode ? '切換回標準模式' : '切換成簡易模式'}
         </Button>
       </Box>
 
       <SearchForm
         simpleMode={simpleMode}
-        udnId={udnId} setUdnId={setUdnId}
-        fileName={fileName} handleFileChange={handleFileChange} handleUpload={handleUpload} fileuploading={fileuploading}
-        identity={identity} handleIdentityChange={handleIdentityChange}
-        platform={platform} handlePlatformChange={handlePlatformChange}
-        starttime={starttime} setStartTime={setStartTime}
-        endtime={endtime} setEndTime={setEndTime}
-        categories={categories} setCategories={setCategories}
-        subCategories={subCategories} setSubCategories={setSubCategories}
-        articleIds={articleIds} setArticleIds={setArticleIds}
-        quickSelectChecked={quickSelectChecked} setQuickSelectChecked={setQuickSelectChecked}
+        udnId={udnId}
+        setUdnId={setUdnId}
+        fileName={fileName}
+        handleFileChange={handleFileChange}
+        handleUpload={handleUpload}
+        fileuploading={fileuploading}
+        identity={identity}
+        handleIdentityChange={handleIdentityChange}
+        platform={platform}
+        handlePlatformChange={handlePlatformChange}
+        starttime={starttime}
+        setStartTime={setStartTime}
+        endtime={endtime}
+        setEndTime={setEndTime}
+        categories={categories}
+        setCategories={setCategories}
+        subCategories={subCategories}
+        setSubCategories={setSubCategories}
+        articleIds={articleIds}
+        setArticleIds={setArticleIds}
+        quickSelectChecked={quickSelectChecked}
+        setQuickSelectChecked={setQuickSelectChecked}
       />
 
       {/* 三個按鈕區 */}
       <Box sx={{ display: 'flex', justifyContent: 'center', gap: 2, mt: 3 }}>
-        <Button variant="contained" onClick={() => handleSearch("read")} disabled={loading}>
-          {loading ? "查詢中..." : "查詢閱讀紀錄"}
+        <Button
+          variant="contained"
+          onClick={() => handleSearch('read')}
+          disabled={loading}
+        >
+          {loading ? '查詢中...' : '查詢閱讀紀錄'}
         </Button>
-        <Button variant="contained" onClick={() => handleSearch("distinct")} disabled={loading}>
-          {loading ? "查詢中..." : "查詢不重覆名單"}
+        <Button
+          variant="contained"
+          onClick={() => handleSearch('distinct')}
+          disabled={loading}
+        >
+          {loading ? '查詢中...' : '查詢不重覆名單'}
         </Button>
         <Button variant="outlined" color="secondary" onClick={handleClear}>
           清除
@@ -261,7 +279,7 @@ export default function SearchingReadingRecordPage() {
       </Box>
       {data?.exportFiles?.length > 0 && (
         <Box sx={{ mt: 2, textAlign: 'center' }}>
-          {mode === "read" && data.exportFiles[0] && (
+          {mode === 'read' && data.exportFiles[0] && (
             <Button
               variant="contained"
               onClick={async () => {
@@ -279,8 +297,8 @@ export default function SearchingReadingRecordPage() {
               下載閱讀紀錄報表
             </Button>
           )}
-          {mode === "distinct" && data.exportFiles[1] && (
-        <Button
+          {mode === 'distinct' && data.exportFiles[1] && (
+            <Button
               variant="contained"
               color="secondary"
               onClick={async () => {
@@ -301,17 +319,10 @@ export default function SearchingReadingRecordPage() {
         </Box>
       )}
 
-      {mode === "read" && <TableSwitch data={data.readRecords || []} />}
-      {mode === "distinct" && <NotRepeatedTable data={data.readRecordDistincts || []} />}
-      
-    </Box>  
-    
-
-
-
-
-
-
+      {mode === 'read' && <TableSwitch data={data.readRecords || []} />}
+      {mode === 'distinct' && (
+        <NotRepeatedTable data={data.readRecordDistincts || []} />
+      )}
+    </Box>
   );
-  
 }
