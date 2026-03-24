@@ -3,7 +3,7 @@ import ManageAccountsIcon from '@mui/icons-material/ManageAccounts';
 import NotificationsIcon from '@mui/icons-material/Notifications';
 import AnalyticsIcon from '@mui/icons-material/Analytics';
 import SportsGymnasticsIcon from '@mui/icons-material/SportsGymnastics';
-
+import QueryStatsIcon from '@mui/icons-material/QueryStats';
 import { IRoutes } from '@/types/interface';
 
 /**
@@ -82,17 +82,24 @@ export default [
   },
   {
     id: 'report-analysis',
-    label: '報表分析',
+    label: '名單生成',
     path: '/report',
     icon: AnalyticsIcon,
     sideBarShow: true,
     children: [
       {
         id: 'edm',
-        label: 'EDM',
+        label: '分群電子報',
         path: '/report/edm',
         sideBarShow: true,
       },
     ],
+  },
+   {
+    id: 'report-analysis',
+    label: '閱讀行為',
+    path: '/reading-record',
+    icon: QueryStatsIcon,
+    sideBarShow: true,
   },
 ] as IRoutes[];
