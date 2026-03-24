@@ -14,6 +14,7 @@ import {
 } from '@mui/material';
 
 interface Props {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   data: any[];
 }
 
@@ -56,9 +57,7 @@ export default function SimpleTableWithPagination({ data }: Props) {
               <TableCell>{page * rowsPerPage + index + 1}</TableCell>
               <TableCell>{row.vipId}</TableCell>
               <TableCell>
-                {row.readTime
-                    ? new Date(row.readTime).toLocaleString()
-                    : "-"}
+                {row.readTime ? new Date(row.readTime).toLocaleString() : '-'}
               </TableCell>
               <TableCell>{row.authType}</TableCell>
               <TableCell>{row.device}</TableCell>
@@ -67,16 +66,15 @@ export default function SimpleTableWithPagination({ data }: Props) {
               <TableCell>{row.reporter}</TableCell>
               <TableCell>
                 {row.publishTime
-                    ? new Date(row.publishTime).toLocaleString()
-                    : "-"}
+                  ? new Date(row.publishTime).toLocaleString()
+                  : '-'}
               </TableCell>
               <TableCell>{row.headline}</TableCell>
               <TableCell>
                 <a href={row.url} target="_blank" rel="noreferrer">
-                {row.url}
+                  {row.url}
                 </a>
               </TableCell>
-              
             </TableRow>
           ))}
         </TableBody>
