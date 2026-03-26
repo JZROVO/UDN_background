@@ -195,7 +195,7 @@ export default function SearchingReadingRecordPage() {
 
         if (result.status === 'SUCCESS') {
           const resultRes = await fetch(
-            `http://10.113.254.66:8121/reports/readRecords/${jobId}/result`
+            `http://10.140.0.108:8121/reports/readRecords/${jobId}/result`
           );
           const reportData = await resultRes.json();
           setData(reportData);
