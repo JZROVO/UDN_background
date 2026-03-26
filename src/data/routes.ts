@@ -95,7 +95,7 @@ export default [
       },
     ],
   },
-   {
+  {
     id: 'report-analysis',
     label: '閱讀行為',
     path: '/reading-record',

@@ -1,3 +1,3 @@
 import AddRemoveListInput from './AddRemoveListInput';
 
-export default  AddRemoveListInput;
+export default AddRemoveListInput;

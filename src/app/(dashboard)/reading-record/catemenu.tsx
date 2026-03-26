@@ -130,11 +130,7 @@ export default function CategorySelect({
             <MenuItem
               key={cat.cate_id}
               value={cat.cate_id}
-              style={getStyles(
-                cat.cate_name,
-                categories.map(String),
-                theme
-              )}
+              style={getStyles(cat.cate_name, categories.map(String), theme)}
             >
               {cat.cate_name}
             </MenuItem>
@@ -154,8 +150,8 @@ export default function CategorySelect({
             <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5 }}>
               {selected.map((id) => {
                 const name =
-                  currentSubCategories.find((s) => s.sub_id === id)
-                    ?.sub_name || id;
+                  currentSubCategories.find((s) => s.sub_id === id)?.sub_name ||
+                  id;
 
                 return <Chip key={id} label={name} />;
               })}
@@ -167,11 +163,7 @@ export default function CategorySelect({
             <MenuItem
               key={sub.sub_id}
               value={sub.sub_id}
-              style={getStyles(
-                sub.sub_name,
-                subCategories.map(String),
-                theme
-              )}
+              style={getStyles(sub.sub_name, subCategories.map(String), theme)}
             >
               {sub.sub_name}
             </MenuItem>
