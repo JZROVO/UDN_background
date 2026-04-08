@@ -4,6 +4,7 @@ import NotificationsIcon from '@mui/icons-material/Notifications';
 import AnalyticsIcon from '@mui/icons-material/Analytics';
 import SportsGymnasticsIcon from '@mui/icons-material/SportsGymnastics';
 import QueryStatsIcon from '@mui/icons-material/QueryStats';
+import SearchRoundedIcon from '@mui/icons-material/SearchRounded';
 import { IRoutes } from '@/types/interface';
 
 /**
@@ -96,10 +97,17 @@ export default [
     ],
   },
   {
-    id: 'report-analysis',
+    id: 'report-record',
     label: '閱讀行為',
     path: '/reading-record',
     icon: QueryStatsIcon,
+    sideBarShow: true,
+  },
+  {
+    id: 'member-search',
+    label: '查詢會員資料',
+    path: '/member-search',
+    icon: SearchRoundedIcon,
     sideBarShow: true,
   },
 ] as IRoutes[];
